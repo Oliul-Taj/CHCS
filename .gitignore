@@ -29,3 +29,12 @@ Thumbs.db
 # Temp files
 *.tmp
 *.bak
+
+# added
+*.db
+*.sqlite
+chcs_temp_env/
+nchds_temp_env/
+~$*
+*.pem
+*.key

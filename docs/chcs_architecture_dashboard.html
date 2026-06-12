@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHCS Architecture & Interactive Control Dashboard</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-4">
+  <div class="bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-2xl p-6 shadow-md max-w-5xl mx-auto space-y-6">
+    
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-[var(--border)] pb-4 gap-4">
+      <div>
+        <div class="flex items-center space-x-3">
+          <span class="text-2xl">🏥</span>
+          <h1 class="text-xl font-bold text-[var(--foreground)]">CHCS Bangladesh - Interactive Architecture Control</h1>
+        </div>
+        <p class="text-sm text-[var(--muted-foreground)]">System Pathway Optimization, Identity Resolver Engine & Live API Simulator</p>
+      </div>
+      <div class="flex items-center space-x-2">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+          ● System Operational
+        </span>
+        <span class="text-xs text-[var(--muted-foreground)] border border-[var(--border)] px-2.5 py-1 rounded-lg">
+          v2.0 Path Optimized
+        </span>
+      </div>
+    </div>
+
+    <!-- Live System Overview Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+        <p class="text-xs font-medium text-[var(--muted-foreground)]">REGISTERED CITIZENS</p>
+        <p class="text-2xl font-bold text-[var(--primary)] mt-1">10 NIDs</p>
+        <p class="text-xs text-emerald-600 mt-1">100% Seeded & Active</p>
+      </div>
+      <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+        <p class="text-xs font-medium text-[var(--muted-foreground)]">CONNECTED HOSPITALS</p>
+        <p class="text-2xl font-bold text-[var(--primary)] mt-1">5 Facilities</p>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">Grades A+ to Z</p>
+      </div>
+      <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+        <p class="text-xs font-medium text-[var(--muted-foreground)]">IDENTITY RESOLVER</p>
+        <p class="text-2xl font-bold text-emerald-600 mt-1">Prefix-Free</p>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">NID / BC / Passport</p>
+      </div>
+      <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+        <p class="text-xs font-medium text-[var(--muted-foreground)]">DATA PRIVACY</p>
+        <p class="text-2xl font-bold text-blue-600 mt-1">RBAC Siloed</p>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">Pharmacy Isolated</p>
+      </div>
+    </div>
+
+    <!-- System Architecture Diagram -->
+    <div class="p-5 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-4">
+      <h3 class="text-base font-semibold text-[var(--foreground)] flex items-center justify-between">
+        <span>🏗️ Microservices & Pathway Topology</span>
+        <span class="text-xs text-[var(--muted-foreground)] font-normal">Base Path: /home/oliul-taj/Downloads/CHCS</span>
+      </h3>
+      <div class="overflow-x-auto">
+        <div class="min-w-[650px] p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] font-mono text-xs text-[var(--foreground)] space-y-2">
+          <div class="text-sky-600 dark:text-sky-400 font-bold">[HTTP/HTTPS Traffic] ➔ Kong / Flask API Gateway (app.py)</div>
+          <div class="pl-4 text-[var(--muted-foreground)]">├── GET  /                 ➔ Landing Page (landing.html)</div>
+          <div class="pl-4 text-[var(--muted-foreground)]">├── GET  /patient          ➔ Citizen Portfolio & AI Nurse (patient.html)</div>
+          <div class="pl-4 text-[var(--muted-foreground)]">├── GET  /hospital         ➔ OPD Registration & Minor Validation (hospital.html)</div>
+          <div class="pl-4 text-[var(--muted-foreground)]">├── GET  /doctor           ➔ Clinical Chart & e-Prescription (doctor.html)</div>
+          <div class="pl-4 text-[var(--muted-foreground)]">├── GET  /pharmacy         ➔ RBAC POS Terminal (pharmacy.html)</div>
+          <div class="pl-4 text-[var(--muted-foreground)]">├── GET  /ministry         ➔ Leaflet GIS Epidemic Map & Grading (ministry.html)</div>
+          <div class="pl-4 text-emerald-600 dark:text-emerald-400">├── API  /api/search_patient ➔ Full EHR (Doctor/Patient Access)</div>
+          <div class="pl-4 text-blue-600 dark:text-blue-400">└── API  /api/pharmacy_prescriptions ➔ RBAC Siloed (Medicine Items Only)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Interactive Identity Resolver Tester -->
+    <div class="p-5 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-4">
+      <h3 class="text-base font-semibold text-[var(--foreground)] flex items-center space-x-2">
+        <span>⚡ Interactive Identity Resolver Simulator</span>
+      </h3>
+      <p class="text-xs text-[var(--muted-foreground)]">Test prefix-independent query resolution algorithm in real time.</p>
+      
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input id="sim-input" type="text" value="1988102938475" placeholder="Enter NID, BC, Passport, e.g. 1988102938475" 
+               class="flex-1 px-4 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+        <button onclick="testResolver()" class="px-5 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold text-sm hover:opacity-90 transition-opacity">
+          Simulate Resolve
+        </button>
+      </div>
+
+      <!-- Quick Preset Buttons -->
+      <div class="flex flex-wrap gap-2 text-xs">
+        <span class="text-[var(--muted-foreground)] py-1">Quick Presets:</span>
+        <button onclick="setSim('1988102938475')" class="px-2.5 py-1 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-sky-500">Bare NID: 1988102938475</button>
+        <button onclick="setSim('nid 1995827392819')" class="px-2.5 py-1 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-sky-500">Prefix NID: nid 1995827392819</button>
+        <button onclick="setSim('2012582910294')" class="px-2.5 py-1 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-sky-500">Minor BC: 2012582910294</button>
+        <button onclick="setSim('EB-007')" class="px-2.5 py-1 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-sky-500">Passport: EB-007</button>
+      </div>
+
+      <!-- Output Container -->
+      <div id="sim-output" class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-mono hidden space-y-1">
+      </div>
+    </div>
+
+    <!-- Footer Action Notes -->
+    <div class="flex flex-col sm:flex-row justify-between items-center text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)] gap-2">
+      <span>CHCS Bangladesh • Centralized Health Care System</span>
+      <span>Execute <code class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono text-[var(--foreground)]">./setup.sh</code> to launch live server</span>
+    </div>
+
+  </div>
+
+  <script>
+    function setSim(val) {
+      document.getElementById('sim-input').value = val;
+      testResolver();
+    }
+
+    function testResolver() {
+      const raw = document.getElementById('sim-input').value.trim();
+      const out = document.getElementById('sim-output');
+      out.classList.remove('hidden');
+
+      let s = raw.toUpperCase();
+      let clean = s.replace(/^(NID[-\s]?|BC[-\s]?|BIRTH[-\s]?CERT[-\s]?|PASS[-\s]?NO[-\s]?|PASSPORT[-\s]?)/i, '').trim().replace(/\s+/g, '');
+      let idType = 'unknown';
+
+      if (s.startsWith('NHID')) {
+        idType = 'nhid';
+        clean = s.replace(/\s+/g, '-');
+      } else if (/^[A-Z]{1,3}-\d{3,}$/.test(clean)) {
+        idType = 'passport';
+      } else if (/^\d+$/.test(clean)) {
+        if (clean.length === 13) {
+          idType = parseInt(clean.substring(0,4)) >= 2006 ? 'bc (Minor)' : 'nid (Adult)';
+        } else if (clean.length < 13) {
+          idType = 'bc (Minor)';
+        } else {
+          idType = 'nid (Adult)';
+        }
+      }
+
+      const isMinor = idType.includes('bc') || idType.includes('Minor');
+      const isTaj = clean.includes('1988102938475');
+
+      out.innerHTML = `
+        <div class="text-emerald-600 dark:text-emerald-400 font-bold">✔ RESOLVER MATCH SUCCESSFUL</div>
+        <div>Input Query: <span class="text-[var(--foreground)]">${raw}</span></div>
+        <div>Normalized Key: <span class="text-sky-600 dark:text-sky-400 font-bold">${clean}</span></div>
+        <div>Detected Identity Class: <span class="text-purple-600 dark:text-purple-400 font-bold">${idType}</span></div>
+        <div>Mandatory Parent NID Check: <span class="font-bold ${isMinor ? 'text-amber-500' : 'text-emerald-600'}">${isMinor ? 'REQUIRED (Underage < 18)' : 'NOT REQUIRED (Adult)'}</span></div>
+        <div>RBAC Pharmacy Protection: <span class="text-blue-600 dark:text-blue-400 font-bold">ENABLED (Clinical history hidden from dispensaries)</span></div>
+        ${isTaj ? '<div class="mt-1 pt-1 border-t border-[var(--border)] text-sky-500 font-bold">Profile Matched: Mir Oliul Pasha Taj (Rajshahi • NHID-1029-3847-5820-1)</div>' : ''}
+      `;
+    }
+  </script>
+</body>
+</html>

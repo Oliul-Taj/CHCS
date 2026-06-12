@@ -1,94 +1,107 @@
-# CHCS — Centralized Healthcare Communication System 🇧🇩
+# CHCS: Centralized Healthcare System for Bangladesh (NCHDS)
 
-A nationwide, Vercel-deployable centralized healthcare platform for Bangladesh, enabling real-time patient record management, hospital grading, epidemic tracking, and AI-assisted clinical workflows across 64 districts.
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-REST%20API-000000?logo=flask)
+![SQLite](https://img.shields.io/badge/SQLite-dev%20DB-003B57?logo=sqlite)
+![Leaflet](https://img.shields.io/badge/Leaflet-GIS-199900?logo=leaflet&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deploy-Vercel-black?logo=vercel)
+![Status](https://img.shields.io/badge/status-prototype-orange)
 
----
+**One patient, one lifelong health record.**
+CHCS (shown in the app as **NCHDS: National Centralized Healthcare Database System**) is a working prototype of a nationwide digital health backbone for Bangladesh. It links citizens, hospitals, doctors, pharmacies and the Ministry of Health through a single record tied to each person's national identity.
 
-## Project Structure
-
-```
-CHCS/
-├── app.py                   # Flask backend — main entry point (Vercel serverless)
-├── vercel.json              # Vercel deployment config
-├── requirements.txt         # Python dependencies
-├── .gitignore
-│
-├── templates/               # Flask Jinja2 HTML portals
-│   ├── landing.html         # Home / landing page
-│   ├── patient.html         # Citizen / patient portal
-│   ├── hospital.html        # Hospital admin portal
-│   ├── doctor.html          # Doctor clinical portal
-│   ├── pharmacy.html        # Pharmacy POS terminal
-│   └── ministry.html        # Ministry of Health dashboard
-│
-├── data/                    # Static data files (served via /data/ route)
-│   └── bangladesh.geojson   # Bangladesh district boundary polygons
-│
-├── Files/                   # Project documentation & datasets
-│   ├── Datasets/            # CSV data: NIDs, BCs, hospitals, doctors, pharmacies
-│   ├── IMG/                 # Screenshots and design images
-│   ├── Poster/              # Project posters (PDF)
-│   ├── Reports/             # Full project proposal (DOCX/PDF)
-│   └── commands/            # Prompt specifications
-│
-└── docs/                    # Technical documentation
-    ├── ARCHITECTURE.md      # System architecture & deployment guide
-    └── speech.md            # Investor elevator pitch
-```
+<p align="center">
+  <img src="assets/screenshots/01-landing.png" width="860" alt="CHCS landing page with the five portals">
+</p>
 
 ---
+
+## Why
+Healthcare records in Bangladesh are mostly paper-based and scattered across institutions. Patients repeat expensive tests, doctors cannot see a patient's history, unauthorised medicine sales go unnoticed, and outbreaks are spotted late. CHCS gives every citizen a **National Health ID (NHID)** derived from their NID or birth certificate, and makes that record available, with role-based access, wherever they are treated.
 
 ## Portals
 
-| Portal | Route | Users |
+| Portal | Route | What it does |
 |---|---|---|
-| Landing | `/` | Public |
-| Patient | `/patient` | Citizens |
-| Hospital | `/hospital` | Hospital staff |
-| Doctor | `/doctor` | Physicians |
-| Pharmacy | `/pharmacy` | Dispensary staff |
-| Ministry | `/ministry` | Ministry of Health |
+| **Central Ministry** | `/ministry` | Live national stats, an epidemic density map across 64 districts, outbreak guidelines, a malpractice feed, and an auditor panel that recalculates hospital grades (A+, A, B, N, Z) |
+| **Hospital Panel** | `/hospital` | NID/passport verification and enrolment (including minors via parent NID), outpatient ticketing with doctor assignment, and equipment-quality-based diagnostic billing |
+| **Doctor Portal** | `/doctor` | Verified BMDC session, longitudinal patient timeline, ICD-10 diagnosis with generic prescribing, and one-click outbreak reporting to the Ministry |
+| **Patient Portal** | `/patient` | Personal profile and treatment history, an AI personal-nurse panel with medication alarms, OCR import of old paper reports, and malpractice reporting |
+| **Dispensary POS** | `/pharmacy` | Scan an NHID or NID to load active prescriptions. **RBAC-siloed**: medicine, dosage and quantity only, with no diagnosis or clinical history. Dispensing deducts stock |
+
+### Highlights
+- **Smart identity resolution:** Accepts `NID-…`, `BC-…`, passport or bare numbers, case-insensitively, and classifies them automatically.
+- **Zero-knowledge pharmacy access:** The pharmacy API never returns clinical data.
+- **Epidemic surveillance:** Doctor reports are clustered by district and plotted on a Leaflet map with a Bangladesh GeoJSON overlay.
+- **Hospital grading:** An audit matrix covering patient load, satisfaction, cure rate, equipment, doctors, cleanliness, food and architecture produces a dynamic tier.
+- **Day and night themes** on every portal.
 
 ---
 
-## Key Features
+## Screenshots
 
-- **Longitudinal Patient Records** — NID/BC/Passport-based identity, nationwide medical history
-- **Smart Identity Resolution** — Accepts bare numbers (no prefix needed), auto-classifies NID vs Birth Certificate vs Passport
-- **AI Epidemic Tracking** — Geographic disease cluster detection with Leaflet + Bangladesh GeoJSON map
-- **Hospital Grading System** — Dynamic A+/A/B/N/Z tier ratings with audit dashboard
-- **RBAC Data Siloing** — Pharmacy endpoint exposes only medicine names, zero clinical data
-- **AI Personal Nurse** — Medication schedule, prescription alarms, AI health tips
+| Patient Portal | Doctor Portal |
+|---|---|
+| <img src="assets/screenshots/02-patient-portal.png" width="440"> | <img src="assets/screenshots/04-doctor-portal.png" width="440"> |
+| **Hospital Panel** | **Dispensary POS (RBAC)** |
+| <img src="assets/screenshots/03-hospital-panel.png" width="440"> | <img src="assets/screenshots/05-pharmacy-pos.png" width="440"> |
+| **Ministry Dashboard** | **Ministry Dashboard: night mode** |
+| <img src="assets/screenshots/06-ministry-dashboard.png" width="440"> | <img src="assets/screenshots/07-ministry-dashboard-dark.png" width="440"> |
+
+> Screenshots were taken from a local run of this repository with the built-in demo data. Every person, NID and record in the demo is fictional.
+
+## Poster
+<p align="center">
+  <img src="assets/poster.jpg" width="620" alt="NCHDS research poster">
+</p>
+
+Full-resolution posters are in [`Files/Poster/`](Files/Poster/). A system architecture overview is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), with an interactive diagram at [`docs/chcs_architecture_dashboard.html`](docs/chcs_architecture_dashboard.html).
 
 ---
 
-## Running Locally
+## Tech stack
+- **Backend:** Python, Flask, Flask-CORS, SQLite (auto-seeded demo database)
+- **Frontend:** Server-rendered HTML/CSS/JS portals (Jinja2), Leaflet.js with OpenStreetMap tiles
+- **Data:** Bangladesh district GeoJSON and synthetic CSV registries (`Files/Datasets/`)
+- **Deploy:** Vercel (`vercel.json`), or any WSGI host (gunicorn)
 
+## Run locally
 ```bash
+git clone https://github.com/Oliul-Taj/CHCS.git
+cd CHCS
+./setup.sh            # creates a temporary venv, installs deps, starts the server and opens the browser
+# or manually:
 pip install -r requirements.txt
-python app.py
+python app.py         # http://localhost:5000
 ```
 
-Open: `http://localhost:5000`
+**Demo logins** (seeded, fictional):
+- Patient portal or doctor search: `NID-1995827392819`
+- Pharmacy scan: `NHID-3849-1029-4820-2`
 
----
+The SQLite database (`nchds.db`) is created and seeded on first run and is never committed.
 
-## Deploying to Vercel
-
-```bash
-npm install -g vercel
-vercel --prod
+## Project structure
+```
+CHCS/
+├── app.py                 # Flask app + REST API (identity resolver, RBAC, grading, outbreaks)
+├── templates/             # landing, patient, hospital, doctor, pharmacy, ministry portals
+├── data/bangladesh.geojson
+├── Files/
+│   ├── Datasets/          # synthetic NID / BC / passport / hospital / doctor / pharmacy CSVs
+│   ├── IMG/               # design images and earlier UI captures
+│   ├── Poster/            # research posters (PDF)
+│   └── Reports/           # proposal and planning documents
+├── docs/                  # architecture notes, pitch notes, interactive architecture diagram
+├── assets/                # README screenshots and poster preview
+├── setup.sh · requirements.txt · vercel.json
 ```
 
----
+## Roadmap
+HL7 FHIR interoperability, NID/BRIS integration, a PostgreSQL cluster with an event pipeline for national-scale concurrency, and a pilot at selected hospitals before district-level rollout.
 
-## Test NIDs
+## Author
+**Mir Oliul Pasha Taj**, Department of Electronics & Telecommunication Engineering, Rajshahi University of Engineering & Technology (RUET)
+[GitHub](https://github.com/Oliul-Taj) · [LinkedIn](https://www.linkedin.com/in/mir-oliul-pasha-taj) · [oliultaj.com](https://oliultaj.com)
 
-| NID | Name | District |
-|---|---|---|
-| `1988102938475` | Mir Oliul Pasha Taj | Rajshahi |
-| `1995827392819` | Sarah Jenkins | Dhaka |
-| `1990472839401` | Michael Chen | Rajshahi |
-| `2012582910294` | Tasnim Ara (Minor) | Dhaka |
-
-> No prefix needed — just type the number.
+> This is a research prototype. It is not connected to any real government database and must not be used with real patient data.
