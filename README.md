@@ -99,6 +99,9 @@ CHCS/
 ├── setup.sh · requirements.txt · vercel.json
 ```
 
+## Project charter
+- [Project Shepherd charter (Markdown)](docs/PROJECT_SHEPHERD_CHARTER.md): scope, architecture, deliverables and quality gates for the prototype.
+
 ## Roadmap
 HL7 FHIR interoperability, NID/BRIS integration, a PostgreSQL cluster with an event pipeline for national-scale concurrency, and a pilot at selected hospitals before district-level rollout.
 
