@@ -10,6 +10,8 @@
 **One patient, one lifelong health record.**
 CHCS (shown in the app as **NCHDS: National Centralized Healthcare Database System**) is a working prototype of a nationwide digital health backbone for Bangladesh. It links citizens, hospitals, doctors, pharmacies and the Ministry of Health through a single record tied to each person's national identity.
 
+Built in May–June 2026 as a research prototype; a poster version was prepared for the June 2026 submission.
+
 <p align="center">
   <img src="assets/screenshots/01-landing.png" width="860" alt="CHCS landing page with the five portals">
 </p>
