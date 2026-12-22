@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1400" height="900" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<text x="700" y="40" text-anchor="middle" font-size="28" font-weight="bold" fill="#0f172a">CHCS (NCHDS): System Architecture of the Prototype</text>
+<rect x="31.0" y="90" width="250" height="120" rx="12" fill="#0f766e" stroke="#0f766e" stroke-width="2"/>
+<text x="156.0" y="120" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffffff">Ministry Portal</text>
+<text x="156.0" y="146" text-anchor="middle" font-size="14" fill="#ffffff">/ministry</text>
+<text x="156.0" y="167" text-anchor="middle" font-size="14" fill="#ffffff">National stats, hospital grading</text>
+<text x="156.0" y="188" text-anchor="middle" font-size="14" fill="#ffffff">Epidemic map (Leaflet), audits</text>
+<text x="156.0" y="209" text-anchor="middle" font-size="14" fill="#ffffff">Malpractice feed</text>
+<rect x="303.0" y="90" width="250" height="120" rx="12" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="2"/>
+<text x="428.0" y="120" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffffff">Hospital Panel</text>
+<text x="428.0" y="146" text-anchor="middle" font-size="14" fill="#ffffff">/hospital</text>
+<text x="428.0" y="167" text-anchor="middle" font-size="14" fill="#ffffff">Identity check and enrolment</text>
+<text x="428.0" y="188" text-anchor="middle" font-size="14" fill="#ffffff">Outpatient ticketing,</text>
+<text x="428.0" y="209" text-anchor="middle" font-size="14" fill="#ffffff">doctor assignment</text>
+<rect x="575.0" y="90" width="250" height="120" rx="12" fill="#7e22ce" stroke="#7e22ce" stroke-width="2"/>
+<text x="700.0" y="120" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffffff">Doctor Portal</text>
+<text x="700.0" y="146" text-anchor="middle" font-size="14" fill="#ffffff">/doctor</text>
+<text x="700.0" y="167" text-anchor="middle" font-size="14" fill="#ffffff">Patient timeline, encounters</text>
+<text x="700.0" y="188" text-anchor="middle" font-size="14" fill="#ffffff">ICD-10 diagnosis, prescriptions</text>
+<text x="700.0" y="209" text-anchor="middle" font-size="14" fill="#ffffff">Outbreak reporting</text>
+<rect x="847.0" y="90" width="250" height="120" rx="12" fill="#c2410c" stroke="#c2410c" stroke-width="2"/>
+<text x="972.0" y="120" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffffff">Patient Portal</text>
+<text x="972.0" y="146" text-anchor="middle" font-size="14" fill="#ffffff">/patient</text>
+<text x="972.0" y="167" text-anchor="middle" font-size="14" fill="#ffffff">Profile and treatment history</text>
+<text x="972.0" y="188" text-anchor="middle" font-size="14" fill="#ffffff">Report scan (mock OCR)</text>
+<text x="972.0" y="209" text-anchor="middle" font-size="14" fill="#ffffff">Malpractice reporting</text>
+<rect x="1119.0" y="90" width="250" height="120" rx="12" fill="#15803d" stroke="#15803d" stroke-width="2"/>
+<text x="1244.0" y="120" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffffff">Pharmacy POS</text>
+<text x="1244.0" y="146" text-anchor="middle" font-size="14" fill="#ffffff">/pharmacy</text>
+<text x="1244.0" y="167" text-anchor="middle" font-size="14" fill="#ffffff">Scan NHID / NID</text>
+<text x="1244.0" y="188" text-anchor="middle" font-size="14" fill="#ffffff">Prescriptions: medicine,</text>
+<text x="1244.0" y="209" text-anchor="middle" font-size="14" fill="#ffffff">dosage, quantity only</text>
+<text x="700" y="76" text-anchor="middle" font-size="15" fill="#475569">Web portals (browser), served as HTML pages and calling the JSON API</text>
+<line x1="156.0" y1="212" x2="156.0" y2="290" stroke="#475569" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<line x1="428.0" y1="212" x2="428.0" y2="290" stroke="#475569" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<line x1="700.0" y1="212" x2="700.0" y2="290" stroke="#475569" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<line x1="972.0" y1="212" x2="972.0" y2="290" stroke="#475569" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<line x1="1244.0" y1="212" x2="1244.0" y2="290" stroke="#475569" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<rect x="150" y="292" width="1100" height="250" rx="14" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="700.0" y="326" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">Flask application (app.py): pages and REST API</text>
+<rect x="175" y="347" width="330" height="170" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="340.0" y="377" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">Identity resolver</text>
+<text x="340.0" y="403" text-anchor="middle" font-size="14" fill="#334155">resolve_identity(): NID, birth</text>
+<text x="340.0" y="424" text-anchor="middle" font-size="14" fill="#334155">certificate, passport or NHID</text>
+<text x="340.0" y="445" text-anchor="middle" font-size="14" fill="#334155">/api/nid_verify</text>
+<rect x="535" y="347" width="330" height="170" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="700.0" y="377" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">Records and clinical API</text>
+<text x="700.0" y="403" text-anchor="middle" font-size="14" fill="#334155">/api/register_patient, /api/search_patient</text>
+<text x="700.0" y="424" text-anchor="middle" font-size="14" fill="#334155">/api/add_encounter, /api/scan_report</text>
+<text x="700.0" y="445" text-anchor="middle" font-size="14" fill="#334155">/api/pharmacy_prescriptions</text>
+<text x="700.0" y="466" text-anchor="middle" font-size="14" fill="#334155">/api/dispense_prescription</text>
+<rect x="895" y="347" width="330" height="170" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="1060.0" y="377" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">Oversight API</text>
+<text x="1060.0" y="403" text-anchor="middle" font-size="14" fill="#334155">/api/stats, /api/hospital_grade</text>
+<text x="1060.0" y="424" text-anchor="middle" font-size="14" fill="#334155">/api/submit_audit</text>
+<text x="1060.0" y="445" text-anchor="middle" font-size="14" fill="#334155">/api/report_outbreak, /api/outbreaks_geo</text>
+<text x="1060.0" y="466" text-anchor="middle" font-size="14" fill="#334155">/api/submit_malpractice, /api/malpractice_list</text>
+<line x1="420" y1="542" x2="420" y2="640" stroke="#475569" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<line x1="980" y1="542" x2="980" y2="640" stroke="#475569" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<rect x="170" y="642" width="500" height="150" rx="12" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<text x="420.0" y="672" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">SQLite database (nchds.db)</text>
+<text x="420.0" y="698" text-anchor="middle" font-size="14" fill="#334155">nid_registry, patients, doctors, hospitals</text>
+<text x="420.0" y="719" text-anchor="middle" font-size="14" fill="#334155">encounters, prescriptions</text>
+<text x="420.0" y="740" text-anchor="middle" font-size="14" fill="#334155">disease_reports, outbreaks</text>
+<text x="420.0" y="761" text-anchor="middle" font-size="14" fill="#334155">malpractice_reports, scanned_records</text>
+<text x="420" y="820" text-anchor="middle" font-size="14" fill="#334155">Each patient record is linked to a National Health ID (NHID)</text>
+<rect x="730" y="642" width="500" height="150" rx="12" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<text x="980.0" y="672" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Epidemic map data</text>
+<text x="980.0" y="698" text-anchor="middle" font-size="14" fill="#334155">data/bangladesh.geojson: district boundaries</text>
+<text x="980.0" y="719" text-anchor="middle" font-size="14" fill="#334155">/api/outbreaks_geo: outbreak markers</text>
+<text x="980.0" y="740" text-anchor="middle" font-size="14" fill="#334155">drawn on a Leaflet map with</text>
+<text x="980.0" y="761" text-anchor="middle" font-size="14" fill="#334155">OpenStreetMap tiles</text>
+<text x="980" y="820" text-anchor="middle" font-size="14" fill="#334155">Shown on the Ministry Portal dashboard</text>
+<rect x="170" y="840" width="1060" height="44" rx="12" fill="#fefce8" stroke="#a16207" stroke-width="2"/>
+<text x="700.0" y="870" text-anchor="middle" font-size="15" font-weight="bold" fill="#713f12">Seed data: synthetic CSV registries in Files/Datasets (NID, birth certificates, passports, doctors, hospitals, dispensaries)</text>
+</svg>

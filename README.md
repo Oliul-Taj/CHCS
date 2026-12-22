@@ -41,6 +41,13 @@ More design images and earlier UI captures are in [`Files/IMG/`](Files/IMG/):
 |---|---|
 | <img src="Files/IMG/pharmacy_night.png" width="280"> | <img src="Files/IMG/%23%20Database%20structure.png" width="280"> |
 
+## System architecture
+<p align="center">
+  <img src="assets/system-architecture.png" width="900" alt="CHCS system architecture: five portals, the Flask application, the SQLite database and the epidemic map data">
+</p>
+
+The five portals run in the browser and call the Flask application, which resolves each person's identity, applies role-based access and reads and writes the SQLite database. Each patient record is linked to a National Health ID (NHID). The Ministry Portal draws outbreak reports on a Leaflet map of Bangladesh districts. Source: [assets/system-architecture.svg](assets/system-architecture.svg). More design notes are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ## Features
 CHCS is a centralized healthcare system for everyone in the chain, from the government and ministry down to hospitals and patients. Each group gets its own portal on the same national health record:
 
