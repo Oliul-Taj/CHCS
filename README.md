@@ -8,13 +8,48 @@
 ![Status](https://img.shields.io/badge/status-prototype-orange)
 
 **One patient, one lifelong health record.**
-CHCS (shown in the app as **NCHDS: National Centralized Healthcare Database System**) is a working prototype of a nationwide digital health backbone for Bangladesh. It links citizens, hospitals, doctors, pharmacies and the Ministry of Health through a single record tied to each person's national identity.
+CHCS (shown in the app as **NCHDS: National Centralized Healthcare Database System**) is a working prototype of a nationwide digital health backbone for Bangladesh: a centralized healthcare system for everyone involved, from the government and Ministry of Health to hospitals, doctors, pharmacies and patients. It links them through a single record tied to each person's national identity.
 
 Built in May–June 2026 as a research prototype; a poster version was prepared for the June 2026 submission.
 
+## Website screenshots
 <p align="center">
   <img src="assets/screenshots/01-landing.png" width="860" alt="CHCS landing page with the five portals">
 </p>
+
+| Patient Portal | Doctor Portal |
+|---|---|
+| <img src="assets/screenshots/02-patient-portal.png" width="440"> | <img src="assets/screenshots/04-doctor-portal.png" width="440"> |
+| **Hospital Panel** | **Dispensary POS (RBAC)** |
+| <img src="assets/screenshots/03-hospital-panel.png" width="440"> | <img src="assets/screenshots/05-pharmacy-pos.png" width="440"> |
+| **Ministry Dashboard** | **Ministry Dashboard: night mode** |
+| <img src="assets/screenshots/06-ministry-dashboard.png" width="440"> | <img src="assets/screenshots/07-ministry-dashboard-dark.png" width="440"> |
+
+> Screenshots were taken from a local run of this repository with the built-in demo data. Every person, NID and record in the demo is fictional.
+
+More design images and earlier UI captures are in [`Files/IMG/`](Files/IMG/):
+
+| Citizen portal login | Citizen portal | Patient app concept |
+|---|---|---|
+| <img src="Files/IMG/citigen_day.png" width="280"> | <img src="Files/IMG/citigen_night.png" width="280"> | <img src="Files/IMG/patient_app_light.png" width="200"> |
+
+| Hospital admin | Doctor dashboard | Ministry dashboard |
+|---|---|---|
+| <img src="Files/IMG/h%20admin_night.png" width="280"> | <img src="Files/IMG/doctor_dashboard_dark.png" width="280"> | <img src="Files/IMG/ministry_night.png" width="280"> |
+
+| Pharmacy terminal | Database structure |
+|---|---|
+| <img src="Files/IMG/pharmacy_night.png" width="280"> | <img src="Files/IMG/%23%20Database%20structure.png" width="280"> |
+
+## Features
+CHCS is a centralized healthcare system for everyone in the chain, from the government and ministry down to hospitals and patients. Each group gets its own portal on the same national health record:
+
+- **Government / Central Ministry:** national statistics, epidemic density map across 64 districts, outbreak guidelines, malpractice feed, and hospital grading by auditors.
+- **Hospitals:** patient verification and enrolment by NID, birth certificate or passport, outpatient ticketing with doctor assignment, and diagnostic billing based on equipment quality.
+- **Doctors:** verified login, full patient history on one timeline, ICD-10 diagnosis with generic prescribing, and one-click outbreak reporting to the Ministry.
+- **Pharmacies (dispensary POS):** load active prescriptions by scanning the health ID, see only medicine, dosage and quantity, and deduct stock when dispensing.
+- **Patients:** personal profile and treatment history, AI personal-nurse panel with medication alarms, OCR import of old paper reports, and malpractice reporting.
+- **Shared record:** one National Health ID (NHID) per citizen, role-based access for each portal, smart identity matching, and day and night themes.
 
 ---
 
@@ -39,18 +74,6 @@ Healthcare records in Bangladesh are mostly paper-based and scattered across ins
 - **Day and night themes** on every portal.
 
 ---
-
-## Screenshots
-
-| Patient Portal | Doctor Portal |
-|---|---|
-| <img src="assets/screenshots/02-patient-portal.png" width="440"> | <img src="assets/screenshots/04-doctor-portal.png" width="440"> |
-| **Hospital Panel** | **Dispensary POS (RBAC)** |
-| <img src="assets/screenshots/03-hospital-panel.png" width="440"> | <img src="assets/screenshots/05-pharmacy-pos.png" width="440"> |
-| **Ministry Dashboard** | **Ministry Dashboard: night mode** |
-| <img src="assets/screenshots/06-ministry-dashboard.png" width="440"> | <img src="assets/screenshots/07-ministry-dashboard-dark.png" width="440"> |
-
-> Screenshots were taken from a local run of this repository with the built-in demo data. Every person, NID and record in the demo is fictional.
 
 ## Poster
 <p align="center">
