@@ -130,6 +130,6 @@ HL7 FHIR interoperability, NID/BRIS integration, a PostgreSQL cluster with an ev
 
 ## Author
 **Mir Oliul Pasha Taj**, Department of Electronics & Telecommunication Engineering, Rajshahi University of Engineering & Technology (RUET)
-[GitHub](https://github.com/Oliul-Taj) · [LinkedIn](https://www.linkedin.com/in/mir-oliul-pasha-taj) · [oliultaj.com](https://oliultaj.com)
+[GitHub](https://github.com/Oliul-Taj) · [LinkedIn](https://www.linkedin.com/in/mir-oliul-pasha-taj)
 
 > This is a research prototype. It is not connected to any real government database and must not be used with real patient data.
