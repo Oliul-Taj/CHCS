@@ -58,7 +58,7 @@ The CHCS platform establishes a national digital backbone providing:
 | **Portal Web Templates** | `templates/*.html` (6 files) | ✅ Verified | Day/Night mode theme toggle (`data-theme`), responsive layout |
 | **Identity Resolver Engine** | `app.py:resolve_identity` | ✅ Tested | Handles `1988102938475`, `NID-1988102938475`, `nid 1988...`, `EB-007` |
 | **Pharmacy RBAC Endpoint** | `app.py:api_pharmacy_prescriptions` | ✅ Audited | Restricts clinical history, returns drug items & dosage only |
-| **Dataset Schemas** | `Files/Datasets/` | ✅ Complete | CSV files for NIDs, BCs, Passports, Doctors, Hospitals, Dispensaries |
+| **Dataset Schemas** | `data/registries/` | ✅ Complete | CSV files for NIDs, BCs, Passports, Doctors, Hospitals, Dispensaries |
 
 ---
 

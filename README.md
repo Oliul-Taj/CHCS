@@ -27,19 +27,19 @@ Built in May–June 2026 as a research prototype; a poster version was prepared 
 
 > Screenshots were taken from a local run of this repository with the built-in demo data. Every person, NID and record in the demo is fictional.
 
-More design images and earlier UI captures are in [`Files/IMG/`](Files/IMG/):
+More design images and earlier UI captures are in [`assets/designs/`](assets/designs/):
 
 | Citizen portal login | Citizen portal | Patient app concept |
 |---|---|---|
-| <img src="Files/IMG/citigen_day.png" width="280"> | <img src="Files/IMG/citigen_night.png" width="280"> | <img src="Files/IMG/patient_app_light.png" width="200"> |
+| <img src="assets/designs/citizen-day.png" width="280"> | <img src="assets/designs/citizen-night.png" width="280"> | <img src="assets/designs/patient-app-light.png" width="200"> |
 
 | Hospital admin | Doctor dashboard | Ministry dashboard |
 |---|---|---|
-| <img src="Files/IMG/h%20admin_night.png" width="280"> | <img src="Files/IMG/doctor_dashboard_dark.png" width="280"> | <img src="Files/IMG/ministry_night.png" width="280"> |
+| <img src="assets/designs/hospital-admin-night.png" width="280"> | <img src="assets/designs/doctor-dashboard-dark.png" width="280"> | <img src="assets/designs/ministry-night.png" width="280"> |
 
 | Pharmacy terminal | Database structure |
 |---|---|
-| <img src="Files/IMG/pharmacy_night.png" width="280"> | <img src="Files/IMG/%23%20Database%20structure.png" width="280"> |
+| <img src="assets/designs/pharmacy-night.png" width="280"> | <img src="assets/designs/database-structure.png" width="280"> |
 
 ## System architecture
 <p align="center">
@@ -87,14 +87,14 @@ Healthcare records in Bangladesh are mostly paper-based and scattered across ins
   <img src="assets/poster.jpg" width="620" alt="NCHDS research poster">
 </p>
 
-Full-resolution posters are in [`Files/Poster/`](Files/Poster/). A system architecture overview is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), with an interactive diagram at [`docs/chcs_architecture_dashboard.html`](docs/chcs_architecture_dashboard.html).
+Full-resolution posters are in [`docs/posters/`](docs/posters/). A system architecture overview is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), with an interactive diagram at [`docs/chcs_architecture_dashboard.html`](docs/chcs_architecture_dashboard.html).
 
 ---
 
 ## Tech stack
 - **Backend:** Python, Flask, Flask-CORS, SQLite (auto-seeded demo database)
 - **Frontend:** Server-rendered HTML/CSS/JS portals (Jinja2), Leaflet.js with OpenStreetMap tiles
-- **Data:** Bangladesh district GeoJSON and synthetic CSV registries (`Files/Datasets/`)
+- **Data:** Bangladesh district GeoJSON and synthetic CSV registries (`data/registries/`)
 - **Deploy:** Vercel (`vercel.json`), or any WSGI host (gunicorn)
 
 ## Run locally
@@ -119,14 +119,7 @@ CHCS/
 ├── app.py                 # Flask app + REST API (identity resolver, RBAC, grading, outbreaks)
 ├── templates/             # landing, patient, hospital, doctor, pharmacy, ministry portals
 ├── data/bangladesh.geojson
-├── Files/
-│   ├── Datasets/          # synthetic NID / BC / passport / hospital / doctor / pharmacy CSVs
-│   ├── IMG/               # design images and earlier UI captures
-│   ├── Poster/            # research posters (PDF)
-│   └── Reports/           # proposal and planning documents
-├── docs/                  # architecture notes, pitch notes, interactive architecture diagram
-├── assets/                # README screenshots and poster preview
-├── setup.sh · requirements.txt · vercel.json
+
 ```
 
 ## Project charter

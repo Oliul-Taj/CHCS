@@ -74,5 +74,5 @@
 <text x="980.0" y="761" text-anchor="middle" font-size="14" fill="#334155">OpenStreetMap tiles</text>
 <text x="980" y="820" text-anchor="middle" font-size="14" fill="#334155">Shown on the Ministry Portal dashboard</text>
 <rect x="170" y="840" width="1060" height="44" rx="12" fill="#fefce8" stroke="#a16207" stroke-width="2"/>
-<text x="700.0" y="870" text-anchor="middle" font-size="15" font-weight="bold" fill="#713f12">Seed data: synthetic CSV registries in Files/Datasets (NID, birth certificates, passports, doctors, hospitals, dispensaries)</text>
+<text x="700.0" y="870" text-anchor="middle" font-size="15" font-weight="bold" fill="#713f12">Seed data: synthetic CSV registries in data/registries (NID, birth certificates, passports, doctors, hospitals, dispensaries)</text>
 </svg>

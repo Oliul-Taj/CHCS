@@ -38,7 +38,7 @@ The **Centralized Healthcare Communication System (CHCS)** is a multi-portal, AP
 ## 3. Dataset File Structure
 
 ```
-/CHCS/Files/Datasets/
+/CHCS/data/registries/
 ├── Citizen's Profiles/
 │   ├── birth_certificates.csv     — Minor BC registry
 │   ├── nids.csv                   — Adult NID registry
