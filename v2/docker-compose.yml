@@ -1,0 +1,62 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: chcs_v2
+      POSTGRES_USER: chcs
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_in_prod}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/01_extensions.sql:/docker-entrypoint-initdb.d/01-extensions.sql:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chcs -d chcs_v2"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      CHCS_ENV: production
+      DATABASE_URL: postgresql+psycopg://chcs:${POSTGRES_PASSWORD:-change_me_in_prod}@postgres:5432/chcs_v2
+      REDIS_URL: redis://redis:6379/0
+      CHCS_JWT_SECRET: ${CHCS_JWT_SECRET:?set CHCS_JWT_SECRET}
+      CHCS_FIELD_ENCRYPTION_KEY: ${CHCS_FIELD_ENCRYPTION_KEY:?set CHCS_FIELD_ENCRYPTION_KEY}
+      CHCS_QR_SIGNING_SECRET: ${CHCS_QR_SIGNING_SECRET:?set CHCS_QR_SIGNING_SECRET}
+      CHCS_ENABLE_SANDBOX_DEMO: "false"
+      CHCS_ENABLE_API_DOCS: "false"
+      CHCS_CORS_ORIGINS: http://localhost:5173
+    volumes:
+      - ./infra/postgres/schema_rls.sql:/app/infra/schema_rls.sql:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  pgdata:

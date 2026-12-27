@@ -12,6 +12,15 @@ CHCS (shown in the app as **NCHDS: National Centralized Healthcare Database Syst
 
 Built in May–June 2026 as a research prototype; a poster version was prepared for the June 2026 submission.
 
+## v2 Platform (`v2/`)
+
+A modular v2 rewrite lives in [`v2/`](v2/) alongside the original Flask prototype at the repository root.
+
+- **Backend:** FastAPI, SQLAlchemy + Alembic migrations, PostgreSQL (with RLS) or SQLite, Redis-backed rate limiting and login lockout (with in-memory fallback)
+- **Frontend:** React 18, TypeScript, Vite (English and Bangla)
+- **Security & clinical workflow:** 5-role auth with rotating refresh tokens, TOTP MFA, AES-256-GCM field encryption for patient PII and SOAP notes, enforced patient consent with OTP redemption, HMAC-signed pharmacy QR tokens, SHA-256 audit hash chain, ICD-10 and allergy/drug checks, and HL7 FHIR R4 read endpoints
+- **Run & docs:** See [`v2/README.md`](v2/README.md) and [`v2/DEVELOPMENT_PLAN.md`](v2/DEVELOPMENT_PLAN.md), or start with `cd v2 && docker compose up --build`
+
 ## Website screenshots
 <p align="center">
   <img src="assets/screenshots/01-landing.png" width="860" alt="CHCS landing page with the five portals">
@@ -119,6 +128,8 @@ CHCS/
 ├── app.py                 # Flask app + REST API (identity resolver, RBAC, grading, outbreaks)
 ├── templates/             # landing, patient, hospital, doctor, pharmacy, ministry portals
 ├── data/bangladesh.geojson
+├── v2/                    # FastAPI + React/TypeScript v2 platform (backend, frontend, Docker, Alembic)
+└── .github/workflows/     # CI workflow for v2 backend and frontend
 
 ```
 

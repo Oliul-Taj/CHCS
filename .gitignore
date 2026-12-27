@@ -38,3 +38,11 @@ nchds_temp_env/
 ~$*
 *.pem
 *.key
+
+node_modules/
+dist/
+.pytest_cache/
+.ruff_cache/
+*.db-wal
+*.db-shm
+*.sqlite3
