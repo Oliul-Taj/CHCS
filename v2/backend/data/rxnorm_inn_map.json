@@ -1,0 +1,577 @@
+{
+  "vitamin b1": {
+    "rxcui": "10454",
+    "rxnorm_name": "thiamine",
+    "tty": "IN"
+  },
+  "riboflavin": {
+    "rxcui": "9346",
+    "rxnorm_name": "riboflavin",
+    "tty": "IN"
+  },
+  "calcium": {
+    "rxcui": "1895",
+    "rxnorm_name": "calcium",
+    "tty": "IN"
+  },
+  "zinc": {
+    "rxcui": "11416",
+    "rxnorm_name": "zinc",
+    "tty": "IN"
+  },
+  "paracetamol": {
+    "rxcui": "161",
+    "rxnorm_name": "acetaminophen",
+    "tty": "IN"
+  },
+  "vitamin d3": {
+    "rxcui": "1244014",
+    "rxnorm_name": "vitamin d3",
+    "tty": "IN"
+  },
+  "cephradine": {
+    "rxcui": "2239",
+    "rxnorm_name": "cephradine",
+    "tty": "IN"
+  },
+  "sodium": {
+    "rxcui": "9853",
+    "rxnorm_name": "sodium",
+    "tty": "IN"
+  },
+  "potassium": {
+    "rxcui": "8588",
+    "rxnorm_name": "potassium",
+    "tty": "IN"
+  },
+  "sulphamethoxazole": {
+    "rxcui": "10180",
+    "rxnorm_name": "sulfamethoxazole",
+    "tty": "IN"
+  },
+  "vitamin c": {
+    "rxcui": "1151",
+    "rxnorm_name": "ascorbic acid",
+    "tty": "IN"
+  },
+  "flucloxacillin": {
+    "rxcui": "4448",
+    "rxnorm_name": "floxacillin",
+    "tty": "IN"
+  },
+  "manganese": {
+    "rxcui": "6623",
+    "rxnorm_name": "manganese",
+    "tty": "IN"
+  },
+  "domperidone": {
+    "rxcui": "3626",
+    "rxnorm_name": "domperidone",
+    "tty": "IN"
+  },
+  "elemental iron": {
+    "rxcui": "90176",
+    "rxnorm_name": "iron",
+    "tty": "IN"
+  },
+  "copper": {
+    "rxcui": "2837",
+    "rxnorm_name": "copper",
+    "tty": "IN"
+  },
+  "etoricoxib": {
+    "rxcui": "307296",
+    "rxnorm_name": "etoricoxib",
+    "tty": "IN"
+  },
+  "vitamin d": {
+    "rxcui": "11253",
+    "rxnorm_name": "vitamin d",
+    "tty": "IN"
+  },
+  "magnesium": {
+    "rxcui": "6574",
+    "rxnorm_name": "magnesium",
+    "tty": "IN"
+  },
+  "pantothenic acid": {
+    "rxcui": "7891",
+    "rxnorm_name": "pantothenic acid",
+    "tty": "IN"
+  },
+  "dextrose": {
+    "rxcui": "4850",
+    "rxnorm_name": "glucose",
+    "tty": "IN"
+  },
+  "vitamin k": {
+    "rxcui": "11258",
+    "rxnorm_name": "vitamin k",
+    "tty": "IN"
+  },
+  "biotin": {
+    "rxcui": "1588",
+    "rxnorm_name": "biotin",
+    "tty": "IN"
+  },
+  "aceclofenac": {
+    "rxcui": "16689",
+    "rxnorm_name": "aceclofenac",
+    "tty": "IN"
+  },
+  "boron": {
+    "rxcui": "1705",
+    "rxnorm_name": "boron",
+    "tty": "IN"
+  },
+  "chlorhexidine": {
+    "rxcui": "2358",
+    "rxnorm_name": "chlorhexidine",
+    "tty": "IN"
+  },
+  "aluminium oxide": {
+    "rxcui": "615",
+    "rxnorm_name": "aluminum oxide",
+    "tty": "IN"
+  },
+  "chromium": {
+    "rxcui": "2496",
+    "rxnorm_name": "chromium",
+    "tty": "IN"
+  },
+  "clobetasol": {
+    "rxcui": "2590",
+    "rxnorm_name": "clobetasol",
+    "tty": "IN"
+  },
+  "aluminium hydroxide": {
+    "rxcui": "612",
+    "rxnorm_name": "aluminum hydroxide",
+    "tty": "IN"
+  },
+  "gliclazide": {
+    "rxcui": "4816",
+    "rxnorm_name": "gliclazide",
+    "tty": "IN"
+  },
+  "ambroxol": {
+    "rxcui": "625",
+    "rxnorm_name": "ambroxol",
+    "tty": "IN"
+  },
+  "sodium alginate": {
+    "rxcui": "56446",
+    "rxnorm_name": "sodium alginate",
+    "tty": "PIN"
+  },
+  "povidone iodine": {
+    "rxcui": "8611",
+    "rxnorm_name": "povidone-iodine",
+    "tty": "IN"
+  },
+  "aspirin": {
+    "rxcui": "1191",
+    "rxnorm_name": "aspirin",
+    "tty": "IN"
+  },
+  "ketotifen": {
+    "rxcui": "6146",
+    "rxnorm_name": "ketotifen",
+    "tty": "IN"
+  },
+  "molybdenum": {
+    "rxcui": "7024",
+    "rxnorm_name": "molybdenum",
+    "tty": "IN"
+  },
+  "nickel": {
+    "rxcui": "1311629",
+    "rxnorm_name": "nickel",
+    "tty": "IN"
+  },
+  "silicon": {
+    "rxcui": "9774",
+    "rxnorm_name": "silicon",
+    "tty": "IN"
+  },
+  "vanadium": {
+    "rxcui": "11121",
+    "rxnorm_name": "vanadium",
+    "tty": "IN"
+  },
+  "tin": {
+    "rxcui": "10603",
+    "rxnorm_name": "tin",
+    "tty": "IN"
+  },
+  "thiamine": {
+    "rxcui": "10454",
+    "rxnorm_name": "thiamine",
+    "tty": "IN"
+  },
+  "bromhexine": {
+    "rxcui": "1753",
+    "rxnorm_name": "bromhexine",
+    "tty": "IN"
+  },
+  "triamcinolone acetonide": {
+    "rxcui": "10761",
+    "rxnorm_name": "triamcinolone acetonide",
+    "tty": "PIN"
+  },
+  "flupenthixol": {
+    "rxcui": "4495",
+    "rxnorm_name": "flupenthixol",
+    "tty": "IN"
+  },
+  "frusemide": {
+    "rxcui": "4603",
+    "rxnorm_name": "furosemide",
+    "tty": "IN"
+  },
+  "menthol": {
+    "rxcui": "6750",
+    "rxnorm_name": "menthol",
+    "tty": "IN"
+  },
+  "sodium picosulfate": {
+    "rxcui": "33688",
+    "rxnorm_name": "picosulfate sodium",
+    "tty": "PIN"
+  },
+  "trisodium": {
+    "rxcui": "1311345",
+    "rxnorm_name": "sodium phosphate, tribasic, dodecahydrate",
+    "tty": "PIN"
+  },
+  "melitracen": {
+    "rxcui": "446248",
+    "rxnorm_name": "melitracen",
+    "tty": "IN"
+  },
+  "salicylic acid": {
+    "rxcui": "9525",
+    "rxnorm_name": "salicylic acid",
+    "tty": "IN"
+  },
+  "phosphorous": {
+    "rxcui": "8263",
+    "rxnorm_name": "phosphorus",
+    "tty": "IN"
+  },
+  "sulphadiazine": {
+    "rxcui": "10171",
+    "rxnorm_name": "sulfadiazine",
+    "tty": "IN"
+  },
+  "dextromethorphan hydrobromide": {
+    "rxcui": "102490",
+    "rxnorm_name": "dextromethorphan hydrobromide",
+    "tty": "PIN"
+  },
+  "vildagliptin": {
+    "rxcui": "596554",
+    "rxnorm_name": "vildagliptin",
+    "tty": "IN"
+  },
+  "cod liver oil": {
+    "rxcui": "2669",
+    "rxnorm_name": "cod liver oil",
+    "tty": "IN"
+  },
+  "calcium pantothenate": {
+    "rxcui": "1918",
+    "rxnorm_name": "calcium pantothenate",
+    "tty": "PIN"
+  },
+  "cobalt": {
+    "rxcui": "1310300",
+    "rxnorm_name": "cobalt",
+    "tty": "IN"
+  },
+  "betacarotene": {
+    "rxcui": "19143",
+    "rxnorm_name": "beta carotene",
+    "tty": "IN"
+  },
+  "econazole": {
+    "rxcui": "3743",
+    "rxnorm_name": "econazole",
+    "tty": "IN"
+  },
+  "butamirate": {
+    "rxcui": "19862",
+    "rxnorm_name": "butamirate",
+    "tty": "IN"
+  },
+  "bacitracin zinc": {
+    "rxcui": "11417",
+    "rxnorm_name": "bacitracin zinc",
+    "tty": "PIN"
+  },
+  "bromazepam": {
+    "rxcui": "1749",
+    "rxnorm_name": "bromazepam",
+    "tty": "IN"
+  },
+  "vonoprazan": {
+    "rxcui": "2604577",
+    "rxnorm_name": "vonoprazan",
+    "tty": "IN"
+  },
+  "cetrimide": {
+    "rxcui": "288088",
+    "rxnorm_name": "cetrimide",
+    "tty": "IN"
+  },
+  "carbidopa": {
+    "rxcui": "2019",
+    "rxnorm_name": "carbidopa",
+    "tty": "IN"
+  },
+  "permethrin": {
+    "rxcui": "33199",
+    "rxnorm_name": "permethrin",
+    "tty": "IN"
+  },
+  "salbutamol": {
+    "rxcui": "435",
+    "rxnorm_name": "albuterol",
+    "tty": "IN"
+  },
+  "glibenclamide": {
+    "rxcui": "4815",
+    "rxnorm_name": "glyburide",
+    "tty": "IN"
+  },
+  "lignocaine": {
+    "rxcui": "6387",
+    "rxnorm_name": "lidocaine",
+    "tty": "IN"
+  },
+  "pethidine": {
+    "rxcui": "6754",
+    "rxnorm_name": "meperidine",
+    "tty": "IN"
+  },
+  "adrenaline": {
+    "rxcui": "3992",
+    "rxnorm_name": "epinephrine",
+    "tty": "IN"
+  },
+  "noradrenaline": {
+    "rxcui": "7512",
+    "rxnorm_name": "norepinephrine",
+    "tty": "IN"
+  },
+  "amlodipine": {
+    "rxcui": "17767",
+    "rxnorm_name": "amlodipine",
+    "tty": "IN"
+  },
+  "metformin": {
+    "rxcui": "6809",
+    "rxnorm_name": "metformin",
+    "tty": "IN"
+  },
+  "warfarin": {
+    "rxcui": "11289",
+    "rxnorm_name": "warfarin",
+    "tty": "IN"
+  },
+  "clarithromycin": {
+    "rxcui": "21212",
+    "rxnorm_name": "clarithromycin",
+    "tty": "IN"
+  },
+  "simvastatin": {
+    "rxcui": "36567",
+    "rxnorm_name": "simvastatin",
+    "tty": "IN"
+  },
+  "omeprazole": {
+    "rxcui": "7646",
+    "rxnorm_name": "omeprazole",
+    "tty": "IN"
+  },
+  "azithromycin": {
+    "rxcui": "18631",
+    "rxnorm_name": "azithromycin",
+    "tty": "IN"
+  },
+  "ciprofloxacin": {
+    "rxcui": "2551",
+    "rxnorm_name": "ciprofloxacin",
+    "tty": "IN"
+  },
+  "metronidazole": {
+    "rxcui": "6922",
+    "rxnorm_name": "metronidazole",
+    "tty": "IN"
+  },
+  "fluconazole": {
+    "rxcui": "4450",
+    "rxnorm_name": "fluconazole",
+    "tty": "IN"
+  },
+  "ibuprofen": {
+    "rxcui": "5640",
+    "rxnorm_name": "ibuprofen",
+    "tty": "IN"
+  },
+  "diclofenac": {
+    "rxcui": "3355",
+    "rxnorm_name": "diclofenac",
+    "tty": "IN"
+  },
+  "lithium": {
+    "rxcui": "6448",
+    "rxnorm_name": "lithium",
+    "tty": "IN"
+  },
+  "methotrexate": {
+    "rxcui": "6851",
+    "rxnorm_name": "methotrexate",
+    "tty": "IN"
+  },
+  "theophylline": {
+    "rxcui": "10438",
+    "rxnorm_name": "theophylline",
+    "tty": "IN"
+  },
+  "allopurinol": {
+    "rxcui": "519",
+    "rxnorm_name": "allopurinol",
+    "tty": "IN"
+  },
+  "azathioprine": {
+    "rxcui": "1256",
+    "rxnorm_name": "azathioprine",
+    "tty": "IN"
+  },
+  "diltiazem": {
+    "rxcui": "3443",
+    "rxnorm_name": "diltiazem",
+    "tty": "IN"
+  },
+  "amiodarone": {
+    "rxcui": "703",
+    "rxnorm_name": "amiodarone",
+    "tty": "IN"
+  },
+  "digoxin": {
+    "rxcui": "3407",
+    "rxnorm_name": "digoxin",
+    "tty": "IN"
+  },
+  "tramadol": {
+    "rxcui": "10689",
+    "rxnorm_name": "tramadol",
+    "tty": "IN"
+  },
+  "fluoxetine": {
+    "rxcui": "4493",
+    "rxnorm_name": "fluoxetine",
+    "tty": "IN"
+  },
+  "sertraline": {
+    "rxcui": "36437",
+    "rxnorm_name": "sertraline",
+    "tty": "IN"
+  },
+  "linezolid": {
+    "rxcui": "190376",
+    "rxnorm_name": "linezolid",
+    "tty": "IN"
+  },
+  "sildenafil": {
+    "rxcui": "136411",
+    "rxnorm_name": "sildenafil",
+    "tty": "IN"
+  },
+  "nitroglycerin": {
+    "rxcui": "4917",
+    "rxnorm_name": "nitroglycerin",
+    "tty": "IN"
+  },
+  "isosorbide mononitrate": {
+    "rxcui": "28004",
+    "rxnorm_name": "isosorbide mononitrate",
+    "tty": "PIN"
+  },
+  "spironolactone": {
+    "rxcui": "9997",
+    "rxnorm_name": "spironolactone",
+    "tty": "IN"
+  },
+  "losartan": {
+    "rxcui": "52175",
+    "rxnorm_name": "losartan",
+    "tty": "IN"
+  },
+  "enalapril": {
+    "rxcui": "3827",
+    "rxnorm_name": "enalapril",
+    "tty": "IN"
+  },
+  "clopidogrel": {
+    "rxcui": "32968",
+    "rxnorm_name": "clopidogrel",
+    "tty": "IN"
+  },
+  "atorvastatin": {
+    "rxcui": "83367",
+    "rxnorm_name": "atorvastatin",
+    "tty": "IN"
+  },
+  "rosuvastatin": {
+    "rxcui": "301542",
+    "rxnorm_name": "rosuvastatin",
+    "tty": "IN"
+  },
+  "cefixime": {
+    "rxcui": "25033",
+    "rxnorm_name": "cefixime",
+    "tty": "IN"
+  },
+  "ceftriaxone": {
+    "rxcui": "2193",
+    "rxnorm_name": "ceftriaxone",
+    "tty": "IN"
+  },
+  "amoxicillin": {
+    "rxcui": "723",
+    "rxnorm_name": "amoxicillin",
+    "tty": "IN"
+  },
+  "levofloxacin": {
+    "rxcui": "82122",
+    "rxnorm_name": "levofloxacin",
+    "tty": "IN"
+  },
+  "montelukast": {
+    "rxcui": "88249",
+    "rxnorm_name": "montelukast",
+    "tty": "IN"
+  },
+  "pantoprazole": {
+    "rxcui": "40790",
+    "rxnorm_name": "pantoprazole",
+    "tty": "IN"
+  },
+  "esomeprazole": {
+    "rxcui": "283742",
+    "rxnorm_name": "esomeprazole",
+    "tty": "IN"
+  },
+  "rabeprazole": {
+    "rxcui": "114979",
+    "rxnorm_name": "rabeprazole",
+    "tty": "IN"
+  },
+  "fexofenadine": {
+    "rxcui": "87636",
+    "rxnorm_name": "fexofenadine",
+    "tty": "IN"
+  }
+}

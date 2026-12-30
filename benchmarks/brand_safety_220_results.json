@@ -1,0 +1,72 @@
+{
+  "total_brand_pairs": 220,
+  "positive_known_interactions": 110,
+  "negative_safe_pairs": 110,
+  "held_out_from_curated_rules": true,
+  "sample_pairs": [
+    {
+      "brand_a": "Infa-3  200",
+      "generic_a": "cefixime",
+      "brand_b": "Venol",
+      "generic_b": "salbutamol",
+      "known_interaction": "no"
+    },
+    {
+      "brand_a": "Prevas",
+      "generic_a": "omeprazole",
+      "brand_b": "Pantrol",
+      "generic_b": "pantoprazole",
+      "known_interaction": "no"
+    },
+    {
+      "brand_a": "Loril 50",
+      "generic_a": "losartan",
+      "brand_b": "Staflu DS",
+      "generic_b": "flucloxacillin",
+      "known_interaction": "no"
+    },
+    {
+      "brand_a": "Mycin",
+      "generic_a": "rifampicin",
+      "brand_b": "Amlohil 5",
+      "generic_b": "amlodipine",
+      "known_interaction": "yes"
+    },
+    {
+      "brand_a": "Losapress 25",
+      "generic_a": "losartan",
+      "brand_b": "Diclo",
+      "generic_b": "diclofenac",
+      "known_interaction": "yes"
+    },
+    {
+      "brand_a": "Rimpacin",
+      "generic_a": "rifampicin",
+      "brand_b": "Nocandia SB",
+      "generic_b": "itraconazole",
+      "known_interaction": "yes"
+    }
+  ],
+  "chcs_v20_baseline_brand_check": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 110,
+    "tn": 110,
+    "accuracy_pct": 50.0,
+    "recall_pct": 0.0,
+    "precision_pct": 0.0,
+    "f1_pct": 0.0,
+    "elapsed_ms": 0.42
+  },
+  "chcs_v21_dgda_brand_check": {
+    "tp": 67,
+    "fp": 0,
+    "fn": 43,
+    "tn": 110,
+    "accuracy_pct": 80.5,
+    "recall_pct": 60.9,
+    "precision_pct": 100.0,
+    "f1_pct": 75.7,
+    "elapsed_ms": 142.46
+  }
+}

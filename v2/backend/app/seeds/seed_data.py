@@ -8,12 +8,15 @@ from sqlalchemy.orm import Session
 
 from app.core.audit import record_audit_event
 from app.core.config import get_settings
-from app.core.crypto import blind_index, encrypt_field, sign_qr_payload
+from app.core.crypto import blind_index, encrypt_field, hash_otp, sign_qr_payload
+from app.core.database import AuditSessionLocal
 from app.core.security import hash_password
 from app.models.entities import (
+    Ambulance,
     ConsentToken,
     Doctor,
     DrugCatalog,
+    EmergencySOS,
     Encounter,
     EpidemicOutbreak,
     HospitalAudit,
@@ -246,18 +249,71 @@ def seed_database(db: Session) -> bool:
 
     # 9. Active Patient Consent Token
     c_exp = datetime.now(timezone.utc) + timedelta(hours=48)
-    db.add(ConsentToken(
+    with AuditSessionLocal() as adb:
+        adb.add(ConsentToken(
+            patient_id=p0.id,
+            granted_to_role="doctor",
+            granted_to_user_id=user_map["doctor"].id,
+            granted_to_tenant_id=tenants["MMCH-01"].id,
+            scope="clinical_read_write",
+            record_types_json=json.dumps(["demographics", "allergies", "encounters", "prescriptions", "lab_results"]),
+            revoked_record_types_json="[]",
+            purpose="Sandbox OPD follow-up consultation",
+            otp_hash=hash_otp("482915", p0.id),
+            qr_token=sign_qr_payload({"type": "CONSENT", "patient_id": p0.id, "uhid": p0.uhid, "role": "doctor", "exp": int(c_exp.timestamp())}),
+            sms_fallback_enabled=True,
+            status="active",
+            expires_at=c_exp,
+        ))
+        adb.commit()
+
+    # 9b. Live Ambulance Fleet (12 units across all 8 Bangladesh divisions)
+    amb_seed = [
+        ("AMB-DHK-01", "DHAKA-METRO-CHA-11-4021", "ICU", "available", "Dhaka", "Shahbagh", 23.7389, 90.3948, "Md. Kamrul Hasan", "+8801711000101", "DMCH-01"),
+        ("AMB-DHK-02", "DHAKA-METRO-CHA-11-4022", "ALS", "available", "Dhaka", "Gulshan", 23.7925, 90.4078, "Md. Rafiqul Islam", "+8801711000102", "DMCH-01"),
+        ("AMB-DHK-03", "DHAKA-METRO-CHA-11-4023", "ALS", "en_route", "Dhaka", "Dhanmondi", 23.7461, 90.3742, "Md. Sohel Mia", "+8801711000103", "DMCH-01"),
+        ("AMB-DHK-04", "DHAKA-METRO-CHA-11-4024", "BLS", "available", "Dhaka", "Uttara", 23.8759, 90.3795, "Md. Tariqul Alam", "+8801711000104", "DMCH-01"),
+        ("AMB-CTG-01", "CHATTO-METRO-CHA-12-2011", "ICU", "available", "Chattogram", "Panchlaish", 22.3621, 91.8325, "Md. Nasir Uddin", "+8801711000201", "CMCH-01"),
+        ("AMB-CTG-02", "CHATTO-METRO-CHA-12-2012", "ALS", "busy", "Chattogram", "Kotwali", 22.3384, 91.8317, "Md. Faruk Ahmed", "+8801711000202", "CMCH-01"),
+        ("AMB-SYL-01", "SYLHET-CHA-11-3011", "ALS", "available", "Sylhet", "Sylhet Sadar", 24.8949, 91.8687, "Md. Jahirul Haque", "+8801711000301", "SOMCH-01"),
+        ("AMB-RAJ-01", "RAJSHAHI-CHA-11-5011", "ICU", "available", "Rajshahi", "Boalia", 24.3745, 88.6042, "Md. Mizanur Rahman", "+8801711000401", "RMCH-01"),
+        ("AMB-MYM-01", "MYM-CHA-11-6011", "ALS", "available", "Mymensingh", "Mymensingh Sadar", 24.7471, 90.4203, "Md. Rubel Hossain", "+8801711000501", "MMCH-01"),
+        ("AMB-KHL-01", "KHULNA-CHA-11-7011", "BLS", "available", "Khulna", "Khulna Sadar", 22.8456, 89.5403, "Md. Ashraful Islam", "+8801711000601", "DMCH-01"),
+        ("AMB-BAR-01", "BARISHAL-CHA-11-8011", "BLS", "available", "Barisal", "Barisal Sadar", 22.7010, 90.3535, "Md. Liton Sikder", "+8801711000701", "DMCH-01"),
+        ("AMB-RNG-01", "RANGPUR-CHA-11-9011", "ALS", "available", "Rangpur", "Rangpur Sadar", 25.7439, 89.2752, "Md. Habibullah", "+8801711000801", "RMCH-01"),
+    ]
+    amb_objs = {}
+    for cs, plate, vtype, st, dist, upz, lat, lon, drv, phone, tcode in amb_seed:
+        a = Ambulance(
+            call_sign=cs, plate_number=plate, vehicle_type=vtype, status=st,
+            district=dist, upazila=upz, lat=lat, lon=lon, driver_name=drv,
+            driver_phone_enc=encrypt_field(phone),
+            assigned_hospital_id=tenants[tcode].id if tcode in tenants else None,
+            speed_kmh=42.0 if st == "en_route" else 0.0,
+        )
+        db.add(a)
+        db.flush()
+        amb_objs[cs] = a
+
+    sos0 = EmergencySOS(
         patient_id=p0.id,
-        granted_to_role="doctor",
-        granted_to_user_id=user_map["doctor"].id,
-        granted_to_tenant_id=tenants["MMCH-01"].id,
-        scope="clinical_read_write",
-        purpose="Hypertension follow-up consultation",
-        otp_code="482915",
-        qr_token=sign_qr_payload({"kind": "consent", "patient_id": p0.id, "uhid": p0.uhid, "role": "doctor", "exp": int(c_exp.timestamp())}),
-        status="active",
-        expires_at=c_exp,
-    ))
+        requester_phone_enc=encrypt_field("+8801711223344"),
+        emergency_type="cardiac_emergency",
+        severity="critical",
+        status="dispatched",
+        lat=23.7515,
+        lon=90.3885,
+        district="Dhaka",
+        upazila="Kalabagan",
+        dispatched_ambulance_id=amb_objs["AMB-DHK-03"].id,
+        destination_hospital_id=tenants["DMCH-01"].id,
+        distance_km=2.1,
+        eta_minutes=4.5,
+        routing_method="haversine_road_factor",
+    )
+    db.add(sos0)
+    db.flush()
+    amb_objs["AMB-DHK-03"].current_sos_id = sos0.id
 
     # 10. Pending HITL OCR Document
     db.add(OCRDocument(

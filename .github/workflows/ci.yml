@@ -8,6 +8,24 @@ on:
 jobs:
   backend-checks:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: chcs_ci
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      CHCS_TEST_PG_URL: postgresql+psycopg2://postgres:chcs_ci@127.0.0.1:5432/postgres
+      DATABASE_URL: postgresql+psycopg2://postgres:chcs_ci@127.0.0.1:5432/postgres
+      AUDIT_DATABASE_URL: postgresql+psycopg2://postgres:chcs_ci@127.0.0.1:5432/postgres
     defaults:
       run:
         working-directory: v2/backend
@@ -17,9 +35,32 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
-      - run: ruff check app tests
-      - run: DATABASE_URL=sqlite:////tmp/ci_migration_check.db alembic upgrade head
-      - run: CHCS_ENV=test pytest -v
+      - run: ruff check .
+
+      - name: Clinical migrations (fresh DB) - upgrade, check, downgrade, upgrade
+        run: |
+          alembic upgrade head
+          alembic check
+          alembic downgrade base
+          alembic upgrade head
+          alembic check
+
+      - name: Audit & consent migrations (fresh DB) - upgrade, check, downgrade, upgrade
+        env:
+          AUDIT_DATABASE_URL: postgresql+psycopg2://postgres:chcs_ci@127.0.0.1:5432/chcs_ci_audit
+        run: |
+          PGPASSWORD=chcs_ci psql -h 127.0.0.1 -U postgres -c "CREATE DATABASE chcs_ci_audit"
+          alembic -n audit upgrade head
+          alembic -n audit check
+          alembic -n audit downgrade base
+          alembic -n audit upgrade head
+          alembic -n audit check
+
+      - name: Tests (fresh PostgreSQL/PostGIS databases per test)
+        run: CHCS_ENV=test pytest -v
+
+      - name: Tests (SQLite fallback)
+        run: CHCS_ENV=test CHCS_TEST_BACKEND=sqlite pytest -v
 
   frontend-checks:
     runs-on: ubuntu-latest
@@ -32,5 +73,6 @@ jobs:
         with:
           node-version: "22"
       - run: npm ci
+      - run: npm run lint
       - run: npx tsc --noEmit
       - run: npm run build

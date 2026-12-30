@@ -1,0 +1,179 @@
+{
+  "version": "CHCS v2.1.0 (upgraded)",
+  "architecture": {
+    "api_replicas": 3,
+    "load_balancer": "nginx 1.26 (least_conn)",
+    "clinical_db": "PostgreSQL 17 + PostGIS 3.5 (asyncpg + composite/GiST indexes)",
+    "audit_consent_db": "PostgreSQL 17 isolated (chcs_v21_audit)",
+    "cache_and_ratelimit": "Redis 8.0"
+  },
+  "api_load": {
+    "total_requests": 400,
+    "concurrency": 20,
+    "succeeded": 400,
+    "errors": 0,
+    "replicas_distribution": {
+      "api-3": 133,
+      "api-2": 131,
+      "api-1": 136
+    },
+    "total_seconds": 1.247,
+    "throughput_rps": 320.88,
+    "overall_mean_ms": 59.65,
+    "overall_p50_ms": 48.87,
+    "overall_p95_ms": 132.81,
+    "overall_p99_ms": 199.3,
+    "per_endpoint": {
+      "/healthz": {
+        "count": 80,
+        "mean_ms": 45.6,
+        "p50_ms": 35.81,
+        "p95_ms": 118.86,
+        "p99_ms": 142.6
+      },
+      "/api/v1/analytics/overview": {
+        "count": 80,
+        "mean_ms": 58.61,
+        "p50_ms": 47.48,
+        "p95_ms": 125.82,
+        "p99_ms": 181.75
+      },
+      "/api/v1/analytics/outbreaks": {
+        "count": 80,
+        "mean_ms": 69.67,
+        "p50_ms": 56.53,
+        "p95_ms": 158.44,
+        "p99_ms": 226.1
+      },
+      "/api/v1/analytics/facilities": {
+        "count": 80,
+        "mean_ms": 62.49,
+        "p50_ms": 55.54,
+        "p95_ms": 125.11,
+        "p99_ms": 199.3
+      },
+      "/api/v1/clinical/safety-check": {
+        "count": 80,
+        "mean_ms": 61.89,
+        "p50_ms": 52.39,
+        "p95_ms": 155.15,
+        "p99_ms": 213.64
+      }
+    }
+  },
+  "feature_verification": {
+    "readyz": {
+      "ready": true,
+      "clinical_database": "connected",
+      "audit_consent_database": "connected",
+      "redis_cache": "connected",
+      "encryption": {
+        "cipher": "AES-256-GCM",
+        "format": "v2:<key_id>:<nonce>:<ciphertext>",
+        "active_key_id": "k2",
+        "available_key_ids": [
+          "k1",
+          "k2"
+        ],
+        "rotation_supported": true
+      },
+      "clinical_safety": {
+        "ddinter_pairs": 130422,
+        "curated_high_alert_rules": 30,
+        "allergy_classes": 7,
+        "synonyms": 11,
+        "source_attribution": "DDInter (Xiong et al., Nucleic Acids Research 2022) + CHCS High-Alert Clinical Rules"
+      }
+    },
+    "sos_dispatch": {
+      "ambulance": "AMB-DHK-02",
+      "eta_minutes": 3.8,
+      "distance_km": 2.38,
+      "routing_method": "haversine_road_factor",
+      "destination": "Dhaka District General Hospital"
+    },
+    "abdm_consent_partial_revoke_ok": true,
+    "sms_fallback_generated": true,
+    "blood_donors_dhaka_O_neg": 5,
+    "pharmacy_stock_alerts": 1,
+    "outbreak_early_warnings": 118,
+    "offline_pwa_idempotent_sync_ok": true
+  },
+  "db_queries": {
+    "patient_by_district_count": {
+      "mean_ms": 6.405,
+      "p95_ms": 10.113
+    },
+    "encounters_recent_patient": {
+      "mean_ms": 0.256,
+      "p95_ms": 0.896
+    },
+    "outbreaks_by_district_disease": {
+      "mean_ms": 1.199,
+      "p95_ms": 1.762
+    },
+    "prescriptions_active_join": {
+      "mean_ms": 0.771,
+      "p95_ms": 1.542
+    },
+    "patient_search_by_name_bidx": {
+      "mean_ms": 0.139,
+      "p95_ms": 0.318
+    },
+    "postgis_point_in_polygon_adm2_adm3": {
+      "mean_ms": 0.32,
+      "p95_ms": 0.635
+    }
+  },
+  "clinical_safety": {
+    "pairs_tested": 40,
+    "known_interactions": 25,
+    "engine_stats": {
+      "ddinter_pairs": 130422,
+      "curated_high_alert_rules": 30,
+      "allergy_classes": 7,
+      "synonyms": 11,
+      "source_attribution": "DDInter (Xiong et al., Nucleic Acids Research 2022) + CHCS High-Alert Clinical Rules"
+    },
+    "chcs_v21": {
+      "tp": 25,
+      "fp": 0,
+      "fn": 0,
+      "tn": 15,
+      "accuracy_pct": 100.0,
+      "recall_pct": 100.0,
+      "precision_pct": 100.0
+    },
+    "bench_5000_rx_ms": 36.91
+  },
+  "mapping": {
+    "total": 2508,
+    "correct_district_polygon": 2506,
+    "wrong_district_polygon": 2,
+    "outside_bangladesh": 0,
+    "geo_snapped_corrected": 92,
+    "district_accuracy_pct": 99.92,
+    "upazila_resolved": 2500,
+    "upazila_resolution_pct": 99.68,
+    "postgis_spatial_validation": true
+  },
+  "encryption": {
+    "total_sensitive_fields": 20,
+    "encrypted_fields": 20,
+    "plaintext_fields": 0,
+    "coverage_pct": 100.0,
+    "key_rotation_supported": true,
+    "key_ring": {
+      "cipher": "AES-256-GCM",
+      "format": "v2:<key_id>:<nonce>:<ciphertext>",
+      "active_key_id": "k2",
+      "available_key_ids": [
+        "k1",
+        "k2"
+      ],
+      "rotation_supported": true
+    },
+    "encrypted_backup_script": true,
+    "plaintext_gaps": []
+  }
+}

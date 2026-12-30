@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 from typing import List
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from sqlalchemy import or_, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.core.audit import record_audit_event
@@ -32,31 +32,44 @@ router = APIRouter(prefix="/clinical", tags=["Clinical Encounters & e-Prescripti
 
 
 @router.get("/drugs")
-def search_drugs(
-    q: str = Query(default="", max_length=100),
+def search_drug_catalog(
+    q: str = Query(default="", description="Search by DGDA brand name, generic name, DAR no, or manufacturer"),
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=50, ge=1, le=1000),
     db: Session = Depends(get_db),
-    _user: User = Depends(get_current_user),
 ):
+    """Searches the full 41,738-medicine official DGDA Bangladesh registry with pagination (no hard catalog cap)."""
     stmt = select(DrugCatalog)
     if q.strip():
         pat = f"%{q.strip()}%"
-        stmt = stmt.where(or_(DrugCatalog.generic_name.ilike(pat), DrugCatalog.brand_name.ilike(pat)))
-    rows = db.execute(stmt.limit(25)).scalars().all()
+        stmt = stmt.where(
+            or_(
+                DrugCatalog.brand_name.ilike(pat),
+                DrugCatalog.generic_name.ilike(pat),
+                DrugCatalog.dgda_code.ilike(pat),
+                DrugCatalog.manufacturer.ilike(pat),
+            )
+        )
+    total = db.execute(select(func.count()).select_from(stmt.subquery())).scalar() or 0
+    rows = db.execute(stmt.order_by(DrugCatalog.brand_name).offset(offset).limit(limit)).scalars().all()
     return {
+        "total": int(total),
+        "offset": offset,
+        "limit": limit,
         "drugs": [
             {
-                "id": d.id,
-                "dgda_code": d.dgda_code,
-                "generic_name": d.generic_name,
-                "brand_name": d.brand_name,
-                "drug_class": d.drug_class,
-                "strength": d.strength,
-                "dosage_form": d.dosage_form,
-                "unit_price_bdt": d.unit_price_bdt,
-                "manufacturer": d.manufacturer,
+                "id": r.id,
+                "dgda_code": r.dgda_code,
+                "brand_name": r.brand_name,
+                "generic_name": r.generic_name,
+                "strength": r.strength,
+                "dosage_form": r.dosage_form,
+                "manufacturer": r.manufacturer,
+                "drug_class": r.drug_class,
+                "unit_price_bdt": r.unit_price_bdt,
             }
-            for d in rows
-        ]
+            for r in rows
+        ],
     }
 
 
@@ -112,7 +125,7 @@ def create_encounter(
     allergies = json.loads(patient.allergies_json or "[]")
     rx_dicts = [it.model_dump() for it in payload.prescriptions]
     warnings = check_prescription_safety(allergies, rx_dicts)
-    has_critical = any(w["severity"] == "CRITICAL" for w in warnings)
+    has_critical = any(str(w.get("severity", "")).upper() == "CRITICAL" for w in warnings)
     if has_critical and not payload.override_safety_warnings:
         raise HTTPException(
             status_code=422,

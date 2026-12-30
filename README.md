@@ -1,8 +1,9 @@
 # CHCS: Centralized Healthcare System for Bangladesh (NCHDS)
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-REST%20API-000000?logo=flask)
-![SQLite](https://img.shields.io/badge/SQLite-dev%20DB-003B57?logo=sqlite)
+![FastAPI](https://img.shields.io/badge/FastAPI-v2%20API-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react&logoColor=black)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-PostGIS-4169E1?logo=postgresql&logoColor=white)
 ![Leaflet](https://img.shields.io/badge/Leaflet-GIS-199900?logo=leaflet&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Deploy-Vercel-black?logo=vercel)
 ![Status](https://img.shields.io/badge/status-prototype-orange)
@@ -14,7 +15,7 @@ Built in May–June 2026 as a research prototype; a poster version was prepared 
 
 ## Status and comparison
 
-- **Status:** Local prototype (`v1` Flask and `v2` FastAPI/React); not deployed to a public URL.
+- **Status:** CHCS **v2** (FastAPI + React, in `v2/`) is the current application. The original Flask prototype is kept as legacy in [`legacy/v1/`](legacy/v1/). Not deployed to a public URL.
 - **Collaboration:** Collaboration is invited — open an issue or pull request, or reach out via my [GitHub profile](https://github.com/Oliul-Taj).
 - **Comparison:** Unlike facility-scoped EMRs such as [OpenMRS](https://openmrs.org/) and [OpenEMR](https://www.open-emr.org/) or aggregate reporting tools like [DHIS2](https://dhis2.org/), CHCS combines NID-linked patient records, consent-gated OTP access, HMAC-signed pharmacy QR dispensing, AES-256-GCM PII encryption, and district-level epidemic mapping in one codebase.
 - **Measured benchmark:** Running `v2/backend/app/services/clinical_safety.py` (`check_prescription_safety`, 5-drug prescription with 2 allergies, 3 conflicts flagged per Rx) via [`benchmarks/bench_clinical_safety.py`](benchmarks/bench_clinical_safety.py) processes 5,000 prescriptions in 90.54 ms (55.2k Rx/s, 18.1 µs/Rx) with zero external API calls.
@@ -29,7 +30,7 @@ Built in May–June 2026 as a research prototype; a poster version was prepared 
 
 ## v2 Platform (`v2/`)
 
-A modular v2 rewrite lives in [`v2/`](v2/) alongside the original Flask prototype at the repository root.
+**v2 is the default application.** The modular FastAPI + React platform lives in [`v2/`](v2/). The original Flask prototype is archived in [`legacy/v1/`](legacy/v1/).
 
 - **Backend:** FastAPI, SQLAlchemy + Alembic migrations, PostgreSQL (with RLS) or SQLite, Redis-backed rate limiting and login lockout (with in-memory fallback)
 - **Frontend:** React 18, TypeScript, Vite (English and Bangla)
@@ -64,6 +65,25 @@ More design images and earlier UI captures are in [`assets/designs/`](assets/des
 | Pharmacy terminal | Database structure |
 |---|---|
 | <img src="assets/designs/pharmacy-night.png" width="280"> | <img src="assets/designs/database-structure.png" width="280"> |
+
+## Similar systems
+
+Feature comparison based on public sources and code, checked 30 Dec 2026. "?" means not stated in the sources checked.
+
+| System | NID / national-ID link | Consent / OTP access | Signed Rx or QR | Field encryption | Drug-safety check | Epidemic map | Offline / low-cost | Open source |
+|---|---|---|---|---|---|---|---|---|
+| **CHCS** | Yes | Yes (OTP) | Yes (HMAC QR) | Yes (AES-256-GCM) | Yes (allergy + 12 interactions) | Yes | No | No licence yet |
+| [Bangladesh SHR / Health ID](https://www.jonda.health/articles/bangladesh-health-id-shared-health-record) | Yes | Shared with consent | ? | ? | ? | No | ? | No |
+| [DHIS2](https://dhis2.org/) (used by DGHS) | No | No | No | ? | No | Yes | Yes | Yes |
+| [OpenSRP](https://opensrp.io/) | No | No | No | Yes (on phone) | No | No | Yes | Yes |
+| [India ABDM / ABHA](https://ehealth.eletsonline.com/2026/12/abdm-year-end-review-2026/) | Partly | Yes | ? | ? | No | No | ? | Partly |
+| [Estonia e-Health](https://e-estonia.com/service/e-health/e-prescription/) | Yes | Access log | ID card at pharmacy | ? | ? | No | No | No |
+| [OpenMRS](https://openmrs.org/) | Partly | No | No | Yes (AES-CBC) | Allergy records | No | Yes | Yes |
+| [OpenEMR](https://www.open-emr.org/) | No | ? | No | Yes (AES-256-CBC) | Yes (online lookup) | No | ? | Yes |
+
+CHCS puts NID-linked records, OTP consent, a signed pharmacy QR, encryption, a safety check and an outbreak map in one small codebase; Bangladesh's SHR / Health ID is the closest match in goal. CHCS is behind in scale and maturity: it is a local prototype with demo data, its interaction list is short (below DDInter in the test above), it has no offline mode, and it has no open-source licence yet.
+
+In 42 public demo videos of these and other Bangladeshi health apps (DocTime, Sebaghar, Tonic, CMED, Arogga and others), none showed a signed pharmacy QR prescription or an automatic allergy/interaction alert; those are the two features CHCS adds. Video list: see `docs/competitor-demos.md`.
 
 ## System architecture
 <p align="center">
@@ -121,29 +141,29 @@ Full-resolution posters are in [`docs/posters/`](docs/posters/). A system archit
 - **Data:** Bangladesh district GeoJSON and synthetic CSV registries (`data/registries/`)
 - **Deploy:** Vercel (`vercel.json`), or any WSGI host (gunicorn)
 
-## Run locally
+## Run locally (v2, default)
+
 ```bash
 git clone https://github.com/Oliul-Taj/CHCS.git
-cd CHCS
-./setup.sh            # creates a temporary venv, installs deps, starts the server and opens the browser
-# or manually:
-pip install -r requirements.txt
-python app.py         # http://localhost:5000
+cd CHCS/v2
+cp .env.example .env          # adjust values if needed (loaded automatically)
+docker compose up --build     # or follow v2/README.md to run backend and frontend directly
 ```
 
-**Demo logins** (seeded, fictional):
-- Patient portal or doctor search: `NID-1995827392819`
-- Pharmacy scan: `NHID-3849-1029-4820-2`
+- Frontend: `http://127.0.0.1:5173` (Docker Compose serves the app on `http://localhost:8080`)
+- API docs: `http://127.0.0.1:8000/api/v1/docs` (disabled in production unless `CHCS_ENABLE_API_DOCS=true`)
+- Sandbox accounts and the sandbox password are listed in [`v2/README.md`](v2/README.md).
 
-The SQLite database (`nchds.db`) is created and seeded on first run and is never committed.
+The legacy Flask prototype can still be run from [`legacy/v1/`](legacy/v1/); see its README.
 
 ## Project structure
 ```
 CHCS/
-├── app.py                 # Flask app + REST API (identity resolver, RBAC, grading, outbreaks)
-├── templates/             # landing, patient, hospital, doctor, pharmacy, ministry portals
-├── data/bangladesh.geojson
-├── v2/                    # FastAPI + React/TypeScript v2 platform (backend, frontend, Docker, Alembic)
+├── v2/                    # CHCS v2 (default): FastAPI + React/TypeScript platform, Docker, Alembic, infra
+├── legacy/v1/             # Legacy Flask prototype (app.py, templates/, setup.sh) — reference only
+├── data/                  # District GeoJSON, synthetic registries, DGDA export, ADM2/ADM3 boundaries
+├── benchmarks/            # Reproducible benchmark scripts and results
+├── REPORT.md              # v2.1.0 upgrade and before/after benchmark report
 └── .github/workflows/     # CI workflow for v2 backend and frontend
 
 ```

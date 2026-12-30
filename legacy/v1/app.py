@@ -6,12 +6,13 @@ import datetime
 import re
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.abspath(os.path.join(BASE_DIR, '..', '..'))  # legacy/v1 -> repository root (shared data/)
 app = Flask(__name__, template_folder='templates')
 DATABASE = os.path.join(BASE_DIR, 'nchds.db')
 
 @app.route('/data/<path:filename>')
 def serve_data(filename):
-    return send_from_directory(os.path.join(BASE_DIR, 'data'), filename)
+    return send_from_directory(os.path.join(REPO_ROOT, 'data'), filename)
 
 def resolve_identity(raw):
     """

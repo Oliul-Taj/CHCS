@@ -1,0 +1,75 @@
+{
+  "test_host": "Single Linux VM (8 vCPU, 15 GiB RAM, local Postgres 17 + Redis 8 + Nginx 1.26)",
+  "measured_1_replica": {
+    "healthz": {
+      "rps": 2746.86,
+      "avg_ms": 19.83,
+      "p50_ms": 15.87,
+      "p99_ms": 95.39,
+      "non_2xx": 0
+    },
+    "analytics_overview_cached": {
+      "rps": 461.59,
+      "avg_ms": 135.78,
+      "p50_ms": 132.75,
+      "p99_ms": 212.93,
+      "non_2xx": 0
+    },
+    "dgda_drugs_search_41k_pg": {
+      "rps": 80.76,
+      "avg_ms": 385.55,
+      "p50_ms": 390.73,
+      "p99_ms": 730.59,
+      "non_2xx": 0
+    }
+  },
+  "measured_3_replicas_nginx": {
+    "healthz": {
+      "rps": 7679.73,
+      "avg_ms": 10.0,
+      "p50_ms": 8.83,
+      "p99_ms": 47.68,
+      "non_2xx": 0
+    },
+    "analytics_overview_cached": {
+      "rps": 1069.95,
+      "avg_ms": 71.81,
+      "p50_ms": 63.1,
+      "p99_ms": 326.89,
+      "non_2xx": 163
+    },
+    "dgda_drugs_search_41k_pg": {
+      "rps": 78.87,
+      "avg_ms": 777.14,
+      "p50_ms": 802.42,
+      "p99_ms": 1120.0,
+      "non_2xx": 0
+    }
+  },
+  "prometheus_metrics_verified": true,
+  "projection_1m_rps_NOT_TESTED": {
+    "disclaimer": "Engineering projection extrapolated from measured single-replica wrk throughput on this 8-core VM. 1,000,000 req/s was NOT tested on this box.",
+    "target_rps": 1000000,
+    "assumptions": {
+      "cdn_edge_cache_share_pct": 60,
+      "origin_redis_cached_reads_rps": 300000,
+      "origin_db_reads_and_writes_rps": 100000,
+      "measured_per_replica_cached_rps": 461.59,
+      "measured_per_replica_db_rps": 80.76,
+      "headroom_factor": 1.3,
+      "assumed_pg_read_qps_per_node": 12000,
+      "assumed_pg_write_tps_per_shard": 4000,
+      "assumed_redis_ops_per_shard": 60000
+    },
+    "projected_infrastructure": {
+      "cdn_edge_tier": "Cloudflare / CloudFront absorbing 600,000 req/s (60%)",
+      "api_pods_k8s_hpa": 2455,
+      "pgbouncer_pods": 50,
+      "postgres_citus_primary_shards": 12,
+      "postgres_read_replicas": 12,
+      "audit_consent_db_nodes": "3-node HA Postgres cluster (primary + 2 streaming replicas)",
+      "redis_cluster_nodes": "8 primaries + 8 replicas (16 nodes)",
+      "async_worker_pods": 24
+    }
+  }
+}

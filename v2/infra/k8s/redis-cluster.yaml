@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: redis-cluster
+  namespace: chcs-prod
+spec:
+  serviceName: redis-cluster
+  replicas: 6
+  selector:
+    matchLabels:
+      app: redis-cluster
+  template:
+    metadata:
+      labels:
+        app: redis-cluster
+    spec:
+      containers:
+        - name: redis
+          image: redis:7.4-alpine
+          command: ["redis-server", "--cluster-enabled", "yes", "--appendonly", "yes", "--maxmemory", "2gb", "--maxmemory-policy", "allkeys-lru"]
+          ports:
+            - containerPort: 6379
+            - containerPort: 16379
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chcs-async-worker
+  namespace: chcs-prod
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: chcs-async-worker
+  template:
+    metadata:
+      labels:
+        app: chcs-async-worker
+    spec:
+      containers:
+        - name: worker
+          image: ghcr.io/oliul-taj/chcs-api:v2.1.0
+          command: ["python3", "-m", "app.worker"]
+          envFrom:
+            - secretRef:
+                name: chcs-secrets
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "512Mi"

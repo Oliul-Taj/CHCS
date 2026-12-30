@@ -16,7 +16,11 @@ export const PatientPortal: React.FC<Props> = ({ user }) => {
   const [consents, setConsents] = useState<ConsentRecord[]>([]);
   const [purpose, setPurpose] = useState("Cardiology follow-up consultation");
   const [hours, setHours] = useState(24);
+  const [recordTypes, setRecordTypes] = useState<string[]>(["demographics", "allergies", "encounters", "prescriptions", "lab_results"]);
+  const [lastSms, setLastSms] = useState("");
   const [msg, setMsg] = useState("");
+  const toggleRecordType = (rt: string) =>
+    setRecordTypes((prev) => (prev.includes(rt) ? prev.filter((x) => x !== rt) : [...prev, rt]));
 
   const load = async () => {
     try {
@@ -41,9 +45,10 @@ export const PatientPortal: React.FC<Props> = ({ user }) => {
     try {
       const res = await apiFetch<ConsentRecord>("/consents", {
         method: "POST",
-        body: JSON.stringify({ granted_to_role: "doctor", purpose, duration_hours: hours }),
+        body: JSON.stringify({ granted_to_role: "doctor", purpose, expires_in_minutes: hours * 60, record_types: recordTypes, sms_fallback_enabled: true }),
       });
-      setMsg("Consent created (pending doctor redemption). Share OTP: " + (res.otp_code || ""));
+      setMsg("ABDM Granular Consent created (OTP stored hashed). Share OTP: " + (res.otp_code || ""));
+      setLastSms(res.sms_fallback_text || "");
       load();
     } catch (e: unknown) {
       setMsg(getErrorMessage(e));
@@ -158,6 +163,7 @@ export const PatientPortal: React.FC<Props> = ({ user }) => {
               <option value={48}>48 hrs</option>
               <option value={168}>7 days</option>
             </select>
+            
             <button
               onClick={grantConsent}
               className="rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold px-4 py-2 text-xs whitespace-nowrap"
@@ -165,6 +171,23 @@ export const PatientPortal: React.FC<Props> = ({ user }) => {
               Grant OTP/QR
             </button>
           </div>
+            <div className="space-y-1.5">
+              <div className="text-[11px] font-medium text-cyan-300">ABDM Record-Type Consent Scope (select what to share):</div>
+              <div className="flex flex-wrap gap-2">
+                {["demographics", "allergies", "encounters", "prescriptions", "lab_results", "ocr_documents"].map((rt) => (
+                  <label key={rt} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 cursor-pointer">
+                    <input type="checkbox" checked={recordTypes.includes(rt)} onChange={() => toggleRecordType(rt)} className="accent-cyan-400" />
+                    {rt}
+                  </label>
+                ))}
+              </div>
+              {lastSms && (
+                <div className="mt-2 p-2.5 rounded-lg bg-emerald-950/50 border border-emerald-500/30 text-[11px] text-emerald-200 font-mono">
+                  SMS Fallback Preview: {lastSms}
+                </div>
+              )}
+            </div>
+
           <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
             {consents.map((c) => (
               <div key={c.id} className="rounded-xl bg-slate-900/70 border border-slate-800 p-3 flex items-center justify-between gap-3">

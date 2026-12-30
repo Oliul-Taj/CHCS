@@ -43,7 +43,7 @@ def _serialize_patient(
         "address": raw_addr if include_pii else f"{p.district}, {p.division}",
         "allergies": json.loads(p.allergies_json or "[]") if include_clinical_summary else [],
         "chronic_conditions": json.loads(p.chronic_conditions_json or "[]") if include_clinical_summary else [],
-        "encrypted_at_rest": p.identity_number_enc.startswith("v2gcm:"),
+        "encrypted_at_rest": p.identity_number_enc.startswith(("v2:", "v1:", "v2gcm:")),
     }
     if has_consent is not None:
         data["has_active_consent"] = has_consent
@@ -90,7 +90,7 @@ def search_patients(
             results = [p]
     if not results:
         results = db.execute(
-            select(Patient).where(Patient.full_name.ilike(f"%{q.strip()}%")).limit(15)
+            select(Patient).where((Patient.full_name_bidx == blind_index(q.strip())) | (Patient.uhid.ilike(f"%{q.strip()}%"))).limit(15)
         ).scalars().all()
 
     serialized = []

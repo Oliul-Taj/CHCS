@@ -11,6 +11,8 @@ RUN pip install --no-cache-dir -r requirements.txt && pip install --no-cache-dir
 
 COPY alembic.ini ./
 COPY alembic ./alembic
+COPY alembic_audit ./alembic_audit
+COPY data ./data
 COPY app ./app
 COPY docker-entrypoint.sh ./docker-entrypoint.sh
 RUN chmod +x /app/docker-entrypoint.sh

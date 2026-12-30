@@ -53,6 +53,7 @@ export const DoctorPortal: React.FC = () => {
       })
       .catch(() => {});
     searchPatient("BD-UHID-000101");
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once on mount
   }, []);
 
   const searchPatient = async (qStr?: string) => {

@@ -1,0 +1,27 @@
+{
+  "benchmark_date": "2026-12-30",
+  "method": "Polite low-rate lookup of random public Arogga product pages (robots.txt Allow: /); zero Arogga data stored in repo.",
+  "sample_requested": 100,
+  "pages_fetched_ok": 100,
+  "http_errors": 0,
+  "chcs_catalog_coverage_count": 83,
+  "chcs_catalog_coverage_pct": 83.0,
+  "field_match_pct_of_matched": {
+    "brand": 100.0,
+    "generic": 96.4,
+    "strength": 79.5,
+    "dosage_form": 97.6,
+    "manufacturer": 97.6,
+    "price": 0.0
+  },
+  "field_match_pct_of_all_sampled": {
+    "brand": 83.0,
+    "generic": 80.0,
+    "strength": 66.0,
+    "dosage_form": 81.0,
+    "manufacturer": 81.0,
+    "price": 0.0
+  },
+  "arogga_pages_with_price": 100,
+  "price_note": "DGDA's official Allopathic export does not publish retail MRP; CHCS stores unit_price_bdt=null rather than inventing prices."
+}

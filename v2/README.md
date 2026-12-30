@@ -2,7 +2,7 @@
 
 Multi-tenant Electronic Health Record (EHR), e-Prescription, Zero-Knowledge Pharmacy POS, PDPA 2026 Consent/Audit Ledger, and HL7 FHIR R4 API for Bangladesh private clinics, hospitals, and pharmacies.
 
-The earlier Flask prototype is archived under `../v1/`. Architecture details and phased notes are in [DEVELOPMENT_PLAN.md](./DEVELOPMENT_PLAN.md).
+CHCS v2 is the default application. The earlier Flask prototype is archived as legacy under [`../legacy/v1/`](../legacy/v1/). Architecture details and phased notes are in [DEVELOPMENT_PLAN.md](./DEVELOPMENT_PLAN.md).
 
 ## Stack
 
@@ -12,7 +12,7 @@ The earlier Flask prototype is archived under `../v1/`. Architecture details and
 
 ## Local Development
 
-1. Copy `.env.example` to `.env` and adjust values if needed.
+1. Copy `.env.example` to `.env` and adjust values if needed. The backend loads `v2/.env` automatically; real environment variables take precedence.
 2. Create a Python 3.12+ virtual environment in `backend/.venv` and install dev dependencies:
    ```bash
    cd backend
@@ -50,11 +50,16 @@ Local sandbox password: `ChcsV2!2026`.
 
 ```bash
 cd backend
-# Apply Alembic migrations
+# Apply Alembic migrations (clinical DB, then the audit & consent DB)
 .venv/bin/alembic upgrade head
+.venv/bin/alembic -n audit upgrade head
+
+# Check that the migrations match the models
+.venv/bin/alembic check
+.venv/bin/alembic -n audit check
 
 # Lint and run test suite
-.venv/bin/ruff check app tests
+.venv/bin/ruff check .
 CHCS_ENV=test .venv/bin/pytest -v
 ```
 
@@ -64,6 +69,7 @@ Frontend type-check and production bundle:
 cd frontend
 npx tsc --noEmit
 npm run build
+npm run lint
 ```
 
 ## Production Stack (Docker Compose)

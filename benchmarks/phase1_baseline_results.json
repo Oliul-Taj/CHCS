@@ -1,0 +1,147 @@
+{
+  "version": "CHCS v2.0 (baseline)",
+  "dataset": {
+    "districts": 64,
+    "upazilas_geo": 544,
+    "patients": 20000,
+    "encounters": 40000,
+    "prescriptions": 30000,
+    "outbreaks": 2500
+  },
+  "api_load": {
+    "total_requests": 400,
+    "concurrency": 20,
+    "succeeded": 400,
+    "errors": 0,
+    "error_breakdown": {},
+    "total_seconds": 6.064,
+    "throughput_rps": 65.97,
+    "overall_mean_ms": 295.75,
+    "overall_p50_ms": 307.74,
+    "overall_p95_ms": 459.34,
+    "overall_p99_ms": 544.44,
+    "per_endpoint": {
+      "/healthz": {
+        "count": 80,
+        "mean_ms": 112.22,
+        "p50_ms": 106.92,
+        "p95_ms": 230.45,
+        "p99_ms": 270.2
+      },
+      "/api/v1/analytics/overview": {
+        "count": 80,
+        "mean_ms": 303.06,
+        "p50_ms": 294.87,
+        "p95_ms": 440.84,
+        "p99_ms": 459.08
+      },
+      "/api/v1/analytics/outbreaks": {
+        "count": 80,
+        "mean_ms": 374.16,
+        "p50_ms": 375.6,
+        "p95_ms": 467.78,
+        "p99_ms": 574.56
+      },
+      "/api/v1/analytics/facilities": {
+        "count": 80,
+        "mean_ms": 311.31,
+        "p50_ms": 309.32,
+        "p95_ms": 440.5,
+        "p99_ms": 447.17
+      },
+      "/api/v1/clinical/safety-check": {
+        "count": 80,
+        "mean_ms": 377.99,
+        "p50_ms": 385.87,
+        "p95_ms": 502.19,
+        "p99_ms": 574.53
+      }
+    }
+  },
+  "db_queries": {
+    "patient_by_district_count": {
+      "mean_ms": 4.166,
+      "p95_ms": 6.735
+    },
+    "encounters_recent_patient": {
+      "mean_ms": 0.181,
+      "p95_ms": 0.673
+    },
+    "outbreaks_by_district_disease": {
+      "mean_ms": 0.847,
+      "p95_ms": 1.126
+    },
+    "prescriptions_active_join": {
+      "mean_ms": 13.31,
+      "p95_ms": 18.159
+    },
+    "patient_search_by_name": {
+      "mean_ms": 12.376,
+      "p95_ms": 18.326
+    }
+  },
+  "clinical_safety": {
+    "pairs_tested": 40,
+    "known_interactions": 25,
+    "chcs_v2_curated_rules": 12,
+    "chcs_v2": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 16,
+      "tn": 15,
+      "accuracy_pct": 60.0,
+      "recall_pct": 36.0,
+      "precision_pct": 100.0
+    },
+    "ddinter_alone": {
+      "tp": 18,
+      "fp": 0,
+      "fn": 7,
+      "tn": 15,
+      "accuracy_pct": 82.5,
+      "recall_pct": 72.0,
+      "precision_pct": 100.0
+    },
+    "bench_5000_rx_ms": 28.11
+  },
+  "mapping": {
+    "demo_seed_outbreaks": {
+      "total": 8,
+      "correct_district_polygon": 8,
+      "wrong_district_polygon": 0,
+      "outside_bangladesh": 0,
+      "district_accuracy_pct": 100.0,
+      "upazila_resolution_pct": 0.0,
+      "postgis_spatial_validation": false
+    },
+    "national_2500_outbreaks": {
+      "total": 2500,
+      "correct_district_polygon": 2131,
+      "wrong_district_polygon": 280,
+      "outside_bangladesh": 89,
+      "district_accuracy_pct": 85.24,
+      "upazila_resolution_pct": 0.0,
+      "postgis_spatial_validation": false
+    }
+  },
+  "encryption": {
+    "total_sensitive_fields": 20,
+    "encrypted_fields": 10,
+    "plaintext_fields": 10,
+    "coverage_pct": 50.0,
+    "key_rotation_supported": false,
+    "encrypted_backup_script": false,
+    "plaintext_gaps": [
+      "Patient.full_name",
+      "Patient.date_of_birth",
+      "Patient.allergies_json",
+      "Patient.chronic_conditions_json",
+      "Encounter.chief_complaint",
+      "Encounter.diagnosis_summary",
+      "Encounter.vitals_json",
+      "LabOrder.result_value",
+      "OCRDocument.extracted_json",
+      "ConsentToken.otp_code"
+    ]
+  }
+}

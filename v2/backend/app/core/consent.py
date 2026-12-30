@@ -1,84 +1,88 @@
 from __future__ import annotations
 
+import json
 from datetime import datetime, timezone
 from typing import Optional
 
 from fastapi import HTTPException, status
-from sqlalchemy import desc, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.database import AuditSessionLocal
 from app.models.entities import ConsentToken, User
+
+ALL_RECORD_TYPES = [
+    "demographics",
+    "allergies",
+    "encounters",
+    "prescriptions",
+    "lab_results",
+    "ocr_documents",
+]
 
 
 def _as_utc(dt: datetime) -> datetime:
-    if dt.tzinfo is None:
-        return dt.replace(tzinfo=timezone.utc)
-    return dt.astimezone(timezone.utc)
+    return dt if dt.tzinfo is not None else dt.replace(tzinfo=timezone.utc)
 
 
-def find_active_consent(
-    db: Session,
-    *,
+def get_active_consent_for_user(
     patient_id: str,
     user: User,
+    required_record_type: Optional[str] = None,
+    allow_regulator: bool = True,
 ) -> Optional[ConsentToken]:
-    """Returns an active, non-expired, non-revoked consent granting user access to patient_id."""
+    """Queries the isolated Audit/Consent DB for an active ABDM-style consent covering required_record_type."""
     now = datetime.now(timezone.utc)
-    candidates = db.execute(
-        select(ConsentToken)
-        .where(
-            ConsentToken.patient_id == patient_id,
-            ConsentToken.status == "active",
-            ConsentToken.granted_to_role == user.role,
-        )
-        .order_by(desc(ConsentToken.created_at))
-    ).scalars().all()
+    with AuditSessionLocal() as adb:
+        tokens = adb.execute(
+            select(ConsentToken).where(
+                ConsentToken.patient_id == patient_id,
+                ConsentToken.status == "active",
+            )
+        ).scalars().all()
 
-    for consent in candidates:
-        if consent.expires_at and _as_utc(consent.expires_at) <= now:
-            continue
-        if consent.granted_to_user_id and consent.granted_to_user_id != user.id:
-            continue
-        if consent.granted_to_tenant_id and consent.granted_to_tenant_id != user.tenant_id:
-            continue
-        return consent
+        for tok in tokens:
+            if _as_utc(tok.expires_at) < now:
+                tok.status = "expired"
+                adb.commit()
+                continue
+            if tok.valid_from and _as_utc(tok.valid_from) > now:
+                continue
+            role_match = tok.granted_to_role == user.role
+            user_match = tok.granted_to_user_id is None or tok.granted_to_user_id == user.id
+            tenant_match = tok.granted_to_tenant_id is None or tok.granted_to_tenant_id == user.tenant_id
+            if not (role_match and user_match and tenant_match):
+                continue
 
+            allowed = set(json.loads(tok.record_types_json or "[]"))
+            revoked = set(json.loads(tok.revoked_record_types_json or "[]"))
+            effective = allowed - revoked
+            if required_record_type and required_record_type not in effective:
+                continue
+            return tok
     return None
 
 
 def require_patient_consent(
-    db: Session,
-    *,
+    _db: Session,
     patient_id: str,
     user: User,
-    allow_regulator: bool = False,
+    required_record_type: Optional[str] = None,
+    allow_regulator: bool = True,
 ) -> Optional[ConsentToken]:
-    """Enforces patient consent before clinical or admin access to PHI.
-
-    - Patients can always access their own record (and never another patient's).
-    - Doctors and hospital admins MUST hold an active, non-expired, non-revoked consent.
-    - Regulators are only permitted when allow_regulator=True (statutory oversight).
-    """
-    if user.role == "patient":
-        if user.profile_id != patient_id:
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="Patients may only access their own records",
-            )
+    if user.role == "patient" and user.profile_id == patient_id:
         return None
-
-    if user.role == "regulator":
-        if allow_regulator:
-            return None
+    if allow_regulator and user.role == "regulator":
+        return None
+    tok = get_active_consent_for_user(patient_id, user, required_record_type=required_record_type)
+    if not tok:
+        rt_msg = f" for record type '{required_record_type}'" if required_record_type else ""
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Regulator role is not permitted on this clinical patient record endpoint",
+            detail=f"PDPA/ABDM Consent Gate: Active patient consent{rt_msg} is required.",
         )
+    return tok
 
-    consent = find_active_consent(db, patient_id=patient_id, user=user)
-    if consent is None:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Active patient consent is required to access this patient's records. Redeem a patient OTP or QR consent token first.",
-        )
-    return consent
+
+def find_active_consent(_db: Session, patient_id: str, user: User) -> Optional[ConsentToken]:
+    return get_active_consent_for_user(patient_id, user)

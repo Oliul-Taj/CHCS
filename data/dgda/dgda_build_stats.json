@@ -1,0 +1,11 @@
+{
+  "total_dgda_records": 41738,
+  "unique_manufacturers": 346,
+  "unique_base_ingredients": 1787,
+  "rxnorm_verified_generics": 115,
+  "brand_index_entries": 34660,
+  "records_mapped_to_ddinter": 29994,
+  "ddinter_mapping_pct": 71.86,
+  "catalog_gz_kb": 1477.9,
+  "elapsed_s": 22.0
+}

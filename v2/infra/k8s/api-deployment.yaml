@@ -1,0 +1,106 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: chcs-prod
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chcs-api
+  namespace: chcs-prod
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: chcs-api
+  template:
+    metadata:
+      labels:
+        app: chcs-api
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/metrics"
+        prometheus.io/port: "8000"
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/oliul-taj/chcs-api:v2.1.0
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: chcs-secrets
+          env:
+            - name: CHCS_ENV
+              value: "production"
+            - name: DATABASE_URL
+              value: "postgresql+psycopg2://postgres:$(POSTGRES_PASSWORD)@pgbouncer:6432/chcs_v21"
+            - name: ASYNC_DATABASE_URL
+              value: "postgresql+asyncpg://postgres:$(POSTGRES_PASSWORD)@pgbouncer:6432/chcs_v21"
+            - name: READ_REPLICA_URL
+              value: "postgresql+asyncpg://postgres:$(POSTGRES_PASSWORD)@pgbouncer-ro:6432/chcs_v21"
+            - name: AUDIT_DATABASE_URL
+              value: "postgresql+psycopg2://postgres:$(POSTGRES_AUDIT_PASSWORD)@pgbouncer-audit:6432/chcs_v21_audit"
+            - name: REDIS_URL
+              value: "redis://redis-cluster:6379/0"
+            - name: CHCS_RATE_LIMIT_ENABLED
+              value: "true"
+            - name: CHCS_RATE_LIMIT_PER_MINUTE
+              value: "1200"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "512Mi"
+            limits:
+              cpu: "2000m"
+              memory: "2Gi"
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chcs-api
+  namespace: chcs-prod
+spec:
+  selector:
+    app: chcs-api
+  ports:
+    - port: 8000
+      targetPort: 8000
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: chcs-api-hpa
+  namespace: chcs-prod
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: chcs-api
+  minReplicas: 6
+  maxReplicas: 500
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 65
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: 75

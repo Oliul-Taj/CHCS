@@ -3,6 +3,8 @@ set -euo pipefail
 
 echo "Running Alembic migrations..."
 alembic upgrade head
+echo "Running Alembic migrations for the audit & consent store..."
+alembic -n audit upgrade head
 
 if [[ "${DATABASE_URL:-}" == postgresql* ]] && [[ -f /app/infra/schema_rls.sql ]]; then
   echo "Applying PostgreSQL RLS and audit immutability rules..."

@@ -13,6 +13,7 @@ import {
   Lock,
   Cpu,
   Layers,
+  Siren,
 } from "lucide-react";
 import { dict, Lang } from "./i18n/translations";
 import { apiFetch, AuthUser, clearSession, getSavedUser, SESSION_EXPIRED_EVENT } from "./lib/api";
@@ -24,8 +25,9 @@ import { DoctorPortal } from "./portals/DoctorPortal";
 import { HospitalPortal } from "./portals/HospitalPortal";
 import { PharmacyPortal } from "./portals/PharmacyPortal";
 import { RegulatorPortal } from "./portals/RegulatorPortal";
+import { AmbulancePortal } from "./portals/AmbulancePortal";
 
-type ViewKey = "landing" | "patient" | "doctor" | "hospital_admin" | "pharmacy" | "regulator";
+type ViewKey = "landing" | "patient" | "doctor" | "hospital_admin" | "pharmacy" | "regulator" | "ambulance";
 
 export default function App() {
   const [lang, setLang] = useState<Lang>("en");
@@ -57,8 +59,8 @@ export default function App() {
   }, [view]);
 
   const handleOpenPortal = (target: ViewKey) => {
-    if (target === "landing") {
-      setView("landing");
+    if (target === "landing" || target === "ambulance") {
+      setView(target);
       return;
     }
     if (!user) {
@@ -81,6 +83,7 @@ export default function App() {
     { key: "hospital_admin", label: t.hospitalPortal, icon: <Building2 className="w-4 h-4" /> },
     { key: "pharmacy", label: t.pharmacyPortal, icon: <Pill className="w-4 h-4" /> },
     { key: "regulator", label: t.regulatorPortal, icon: <Activity className="w-4 h-4" /> },
+    { key: "ambulance", label: lang === "bn" ? "অ্যাম্বুলেন্স ও SOS" : "Ambulance & SOS", icon: <Siren className="w-4 h-4 text-rose-400" /> },
   ];
 
   return (
@@ -244,6 +247,7 @@ export default function App() {
         {view === "hospital_admin" && user && <HospitalPortal />}
         {view === "pharmacy" && user && <PharmacyPortal />}
         {view === "regulator" && <RegulatorPortal />}
+        {view === "ambulance" && <AmbulancePortal lang={lang} />}
       </main>
 
       <AuthModal

@@ -1,0 +1,9 @@
+{
+  "name": "CHCS v2.1 National Digital Health Platform",
+  "short_name": "CHCS v2.1",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#040812",
+  "theme_color": "#06b6d4",
+  "description": "Offline-first rural clinic sync, PostGIS epidemic mapping, ABDM consent & live ambulance tracking for Bangladesh."
+}

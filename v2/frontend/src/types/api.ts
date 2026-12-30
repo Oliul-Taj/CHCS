@@ -166,7 +166,8 @@ export interface ConsentRecord {
   scope: string;
   purpose: string;
   status: string;
-  otp_code?: string;
+  otp_code?: string | null;
+  sms_fallback_text?: string | null;
   qr_token?: string;
   expires_at: string | null;
   created_at: string | null;

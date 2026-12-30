@@ -20,7 +20,9 @@ dist/
 *.db-shm
 *.sqlite
 *.sqlite3
-backend/data/
+backend/data/*.db*
+!backend/data/*.json
+!backend/data/*.json.gz
 
 # Environment & secrets
 .env

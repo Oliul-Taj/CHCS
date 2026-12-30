@@ -25,6 +25,7 @@ export const HospitalPortal: React.FC = () => {
 
   useEffect(() => {
     load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once on mount
   }, []);
 
   const submitAudit = async (e: React.FormEvent) => {

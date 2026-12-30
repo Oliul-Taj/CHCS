@@ -3,93 +3,167 @@ from __future__ import annotations
 import os
 from functools import lru_cache
 from pathlib import Path
-from typing import List
+from typing import Dict, List
 
-BASE_DIR = Path(__file__).resolve().parent.parent.parent
-DATA_DIR = BASE_DIR / "data"
-DATA_DIR.mkdir(parents=True, exist_ok=True)
+# v2/ directory (backend/app/core/config.py -> parents[3])
+V2_DIR = Path(__file__).resolve().parents[3]
+BACKEND_DIR = Path(__file__).resolve().parents[2]
 
-_VALID_SQLITE_JOURNAL_MODES = {"DELETE", "TRUNCATE", "PERSIST", "MEMORY", "WAL", "OFF"}
+
+def _load_dotenv_files() -> None:
+    """Load v2/.env (or backend/.env) for local development.
+
+    Real environment variables always win over values in the file, so Docker,
+    Kubernetes and CI settings are never overridden.
+    """
+    for candidate in (V2_DIR / ".env", BACKEND_DIR / ".env"):
+        if not candidate.is_file():
+            continue
+        for raw in candidate.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            if line.startswith("export "):
+                line = line[len("export "):]
+            key, value = line.split("=", 1)
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = value
+        break
+
+
+_load_dotenv_files()
+
+
+def _parse_bool(value: str | None, default: bool = False) -> bool:
+    if value is None:
+        return default
+    return value.strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _env(name: str, default: str = "") -> str:
+    """Environment value, treating empty strings as unset."""
+    value = os.getenv(name)
+    return value if value is not None and value.strip() != "" else default
 
 
 class Settings:
-    """Environment-driven configuration for CHCS v2.
-
-    Deterministic dev secrets and sandbox seeding are only enabled when
-    ENVIRONMENT is 'development' or 'test'. Production/staging require explicit
-    environment variables.
-    """
+    """Centralized CHCS v2.1 runtime configuration (see v2/.env.example)."""
 
     def __init__(self) -> None:
-        self.APP_NAME: str = "CHCS v2 — Healthcare Network & FHIR EHR API"
+        self.APP_NAME: str = _env("CHCS_APP_NAME", "CHCS National Digital Health Platform")
         self.APP_VERSION: str = "2.1.0"
-        self.ENVIRONMENT: str = os.getenv("CHCS_ENV", "development").strip().lower()
+        self.ENVIRONMENT: str = _env("CHCS_ENV", "development").lower()
         self.API_PREFIX: str = "/api/v1"
-        self.TIMEZONE: str = "Asia/Dhaka"
 
-        default_db = f"sqlite:///{DATA_DIR / 'chcs_v2.db'}"
-        self.DATABASE_URL: str = os.getenv("DATABASE_URL", default_db)
+        # Primary clinical + PostGIS database. Local default: SQLite file in backend/data/.
+        default_db = f"sqlite:///{BACKEND_DIR / 'data' / 'chcs_v2.db'}"
+        self.DATABASE_URL: str = _env("DATABASE_URL", default_db)
+        # Async primary database URL (derived automatically if not explicitly set)
+        default_async = self.DATABASE_URL.replace("postgresql+psycopg2://", "postgresql+asyncpg://")
+        if default_async.startswith("postgresql://"):
+            default_async = default_async.replace("postgresql://", "postgresql+asyncpg://", 1)
+        self.ASYNC_DATABASE_URL: str = _env("ASYNC_DATABASE_URL", default_async)
 
-        raw_journal = os.getenv("CHCS_SQLITE_JOURNAL_MODE", "DELETE").strip().upper()
-        self.SQLITE_JOURNAL_MODE: str = (
-            raw_journal if raw_journal in _VALID_SQLITE_JOURNAL_MODES else "DELETE"
+        # Optional read replica URL (defaults to primary if unset)
+        self.READ_REPLICA_URL: str = _env("READ_REPLICA_URL", self.ASYNC_DATABASE_URL)
+
+        # Dedicated audit & consent store (separation of duties); defaults to the primary database
+        self.AUDIT_DATABASE_URL: str = _env("AUDIT_DATABASE_URL", self.DATABASE_URL)
+
+        # Redis cache, distributed rate limiter & ambulance pub/sub (in-memory fallback if unavailable)
+        self.REDIS_URL: str = _env("REDIS_URL", "redis://127.0.0.1:6379/0")
+        self.CACHE_TTL_SECONDS: int = int(_env("CHCS_CACHE_TTL_SECONDS", "30"))
+
+        # Connection pool tuning
+        self.DB_POOL_SIZE: int = int(_env("CHCS_DB_POOL_SIZE", "20"))
+        self.DB_MAX_OVERFLOW: int = int(_env("CHCS_DB_MAX_OVERFLOW", "30"))
+
+        # Security secrets: development/test use deterministic dev-only values;
+        # production/staging must set explicit secrets.
+        dev = self.ENVIRONMENT in {"development", "test"}
+        self.JWT_SECRET_KEY: str = _env(
+            "CHCS_JWT_SECRET",
+            "dev-only-chcs-jwt-secret-change-in-production-64bytes-minimum!!" if dev else "",
         )
-
-        self.REDIS_URL: str = os.getenv("REDIS_URL", "").strip()
-
-        raw_jwt = os.getenv("CHCS_JWT_SECRET")
-        if not raw_jwt:
-            if self.is_local_dev_or_test:
-                raw_jwt = "dev-only-jwt-secret-change-in-production-chcs-v2-2026"
-            else:
-                raise RuntimeError("CHCS_JWT_SECRET must be set in production")
-        self.JWT_SECRET: str = raw_jwt
         self.JWT_ALGORITHM: str = "HS256"
-        self.ACCESS_TOKEN_MINUTES: int = int(os.getenv("CHCS_ACCESS_TOKEN_MINUTES", "60"))
-        self.REFRESH_TOKEN_DAYS: int = int(os.getenv("CHCS_REFRESH_TOKEN_DAYS", "7"))
+        self.ACCESS_TOKEN_EXPIRE_MINUTES: int = int(
+            _env("CHCS_ACCESS_EXPIRE_MIN", _env("CHCS_ACCESS_TOKEN_MINUTES", "30"))
+        )
+        self.REFRESH_TOKEN_EXPIRE_DAYS: int = int(
+            _env("CHCS_REFRESH_EXPIRE_DAYS", _env("CHCS_REFRESH_TOKEN_DAYS", "7"))
+        )
+        self.ACCESS_TOKEN_MINUTES: int = self.ACCESS_TOKEN_EXPIRE_MINUTES
+        self.REFRESH_TOKEN_DAYS: int = self.REFRESH_TOKEN_EXPIRE_DAYS
+        self.JWT_SECRET: str = self.JWT_SECRET_KEY
 
-        raw_enc = os.getenv("CHCS_FIELD_ENCRYPTION_KEY")
-        if not raw_enc:
-            if self.is_local_dev_or_test:
-                raw_enc = "dev-only-aes-256-gcm-key-change-in-prod-chcs-v2-pdpa"
-            else:
-                raise RuntimeError("CHCS_FIELD_ENCRYPTION_KEY must be set in production")
-        self.FIELD_ENCRYPTION_KEY: str = raw_enc
+        # Versioned key ring for AES-256-GCM field encryption & key rotation
+        self.FIELD_ENCRYPTION_KEY: str = _env(
+            "CHCS_FIELD_ENCRYPTION_KEY",
+            "dev-only-chcs-aes256-master-key-change-in-production-32bytes!" if dev else "",
+        )
+        self.ACTIVE_ENCRYPTION_KEY_ID: str = _env("CHCS_ACTIVE_KEY_ID", "k2")
+        raw_ring = _env(
+            "CHCS_ENCRYPTION_KEY_RING",
+            f"k1:{self.FIELD_ENCRYPTION_KEY},k2:{self.FIELD_ENCRYPTION_KEY}-v21-rotated",
+        )
+        self.ENCRYPTION_KEY_RING: Dict[str, str] = {}
+        for part in raw_ring.split(","):
+            if ":" in part:
+                kid, secret = part.split(":", 1)
+                self.ENCRYPTION_KEY_RING[kid.strip()] = secret.strip()
+        if self.ACTIVE_ENCRYPTION_KEY_ID not in self.ENCRYPTION_KEY_RING:
+            self.ENCRYPTION_KEY_RING[self.ACTIVE_ENCRYPTION_KEY_ID] = self.FIELD_ENCRYPTION_KEY
 
-        raw_qr = os.getenv("CHCS_QR_SIGNING_SECRET")
-        if not raw_qr:
-            if self.is_local_dev_or_test:
-                raw_qr = "dev-only-qr-hmac-secret-chcs-v2-prescription-sign"
-            else:
-                raise RuntimeError("CHCS_QR_SIGNING_SECRET must be set in production")
-        self.QR_SIGNING_SECRET: str = raw_qr
+        self.QR_SIGNING_SECRET: str = _env(
+            "CHCS_QR_SIGNING_SECRET",
+            "dev-only-chcs-qr-hmac-secret-change-in-production-32bytes!" if dev else "",
+        )
 
-        cors_env = os.getenv(
+        if not dev:
+            missing = [
+                name
+                for name, value in (
+                    ("CHCS_JWT_SECRET", self.JWT_SECRET_KEY),
+                    ("CHCS_FIELD_ENCRYPTION_KEY", self.FIELD_ENCRYPTION_KEY),
+                    ("CHCS_QR_SIGNING_SECRET", self.QR_SIGNING_SECRET),
+                )
+                if not value
+            ]
+            if missing:
+                raise RuntimeError(f"Missing required secrets for {self.ENVIRONMENT}: {', '.join(missing)}")
+
+        # Optional OSRM road routing server for ambulance ETA
+        self.OSRM_BASE_URL: str = os.getenv("CHCS_OSRM_BASE_URL", "")
+
+        # CORS & rate limiting
+        raw_origins = _env(
             "CHCS_CORS_ORIGINS",
-            "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://localhost:8080",
+            "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080,http://127.0.0.1:8080",
         )
-        self.CORS_ORIGINS: List[str] = [o.strip() for o in cors_env.split(",") if o.strip()]
+        self.CORS_ORIGINS: List[str] = [o.strip() for o in raw_origins.split(",") if o.strip()]
+        self.RATE_LIMIT_ENABLED: bool = _parse_bool(os.getenv("CHCS_RATE_LIMIT_ENABLED"), default=True)
+        self.RATE_LIMIT_PER_MINUTE: int = int(
+            _env("CHCS_RATE_LIMIT_PER_MINUTE", _env("CHCS_RATE_LIMIT_PER_MIN", "600"))
+        )
+        self.LOGIN_MAX_FAILURES: int = int(_env("CHCS_LOGIN_MAX_FAILURES", "5"))
+        self.LOGIN_LOCKOUT_SECONDS: int = int(_env("CHCS_LOGIN_LOCKOUT_SECONDS", "900"))
+        self.MAX_USERS: int = 0  # 0 = unlimited (no hard user/patient/record caps)
+        self.ENABLE_SANDBOX_DEMO: bool = _parse_bool(os.getenv("CHCS_ENABLE_SANDBOX_DEMO"), default=dev)
 
-        self.RATE_LIMIT_PER_MINUTE: int = int(os.getenv("CHCS_RATE_LIMIT_PER_MIN", "180"))
-        self.LOGIN_MAX_FAILURES: int = int(os.getenv("CHCS_LOGIN_MAX_FAILURES", "5"))
-        self.LOGIN_LOCKOUT_SECONDS: int = int(os.getenv("CHCS_LOGIN_LOCKOUT_SECONDS", "900"))
-
-        default_sandbox = "true" if self.is_local_dev_or_test else "false"
-        self.ENABLE_SANDBOX_DEMO: bool = (
-            os.getenv("CHCS_ENABLE_SANDBOX_DEMO", default_sandbox).lower() == "true"
+        # Interactive API docs at /api/v1/docs: on by default outside production.
+        self.ENABLE_API_DOCS: bool = _parse_bool(
+            os.getenv("CHCS_ENABLE_API_DOCS"), default=self.ENVIRONMENT != "production"
         )
 
-        default_docs = "false" if self.ENVIRONMENT == "production" else "true"
-        self.ENABLE_API_DOCS: bool = (
-            os.getenv("CHCS_ENABLE_API_DOCS", default_docs).lower() == "true"
-        )
-
-        self.OCR_PROVIDER: str = os.getenv("CHCS_OCR_PROVIDER", "simulated").strip().lower()
-        self.IDENTITY_PROVIDER: str = os.getenv("CHCS_IDENTITY_PROVIDER", "simulated").strip().lower()
+        # External adapter modes ("simulated" for local evaluation)
+        self.OCR_PROVIDER: str = _env("CHCS_OCR_PROVIDER", "simulated").lower()
+        self.IDENTITY_PROVIDER: str = _env("CHCS_IDENTITY_PROVIDER", "simulated").lower()
 
     @property
     def is_local_dev_or_test(self) -> bool:
-        return self.ENVIRONMENT in ("development", "test")
+        return self.ENVIRONMENT in {"development", "test"}
 
 
 @lru_cache(maxsize=1)

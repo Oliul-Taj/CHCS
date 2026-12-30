@@ -1,40 +1,21 @@
 from __future__ import annotations
 
-import os
 import sys
 from pathlib import Path
 
-os.environ["CHCS_ENV"] = "test"
-TEST_DB = Path(__file__).resolve().parent / "test_chcs_v2.db"
-for p in (TEST_DB, Path(str(TEST_DB) + "-wal"), Path(str(TEST_DB) + "-shm")):
-    if p.exists():
-        p.unlink()
-os.environ["DATABASE_URL"] = f"sqlite:///{TEST_DB}"
+# Database isolation (fresh PostgreSQL/PostGIS databases per test) is configured in conftest.py.
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import sessionmaker
 
 from app.core.config import get_settings
 from app.core.database import Base
-from app.core.rate_limit import rate_store
 from app.core.totp import current_totp
-from app.main import app
 from app.models.entities import User
 from app.seeds.seed_data import seed_database
-
-
-@pytest.fixture(scope="module")
-def client():
-    rate_store.reset()
-    with TestClient(app) as c:
-        yield c
-    for p in (TEST_DB, Path(str(TEST_DB) + "-wal"), Path(str(TEST_DB) + "-shm")):
-        if p.exists():
-            p.unlink()
 
 
 def _login(client: TestClient, email: str, password: str = "ChcsV2!2026", totp_code: str | None = None) -> dict:
@@ -440,4 +421,5 @@ def test_audit_hash_chain_integrity(client: TestClient):
     assert ver.status_code == 200
     data = ver.json()
     assert data["valid"] is True
-    assert data["checked_events"] >= 5
+    # Fresh per-test database: genesis event plus the regulator login above.
+    assert data["checked_events"] >= 2
