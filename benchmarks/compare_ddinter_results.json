@@ -1,0 +1,268 @@
+{
+  "pairs": 40,
+  "known_interactions": 25,
+  "CHCS v2": {
+    "true_positives": 9,
+    "false_positives": 0,
+    "missed": 16,
+    "true_negatives": 15,
+    "accuracy_pct": 60.0,
+    "recall_pct": 36.0,
+    "precision_pct": 100.0,
+    "f1": 0.529,
+    "ms": 0.18
+  },
+  "DDInter lookup": {
+    "true_positives": 18,
+    "false_positives": 0,
+    "missed": 7,
+    "true_negatives": 15,
+    "accuracy_pct": 82.5,
+    "recall_pct": 72.0,
+    "precision_pct": 100.0,
+    "f1": 0.837,
+    "ms": 0.04
+  },
+  "per_pair": [
+    {
+      "pair": "warfarin + aspirin",
+      "known": true,
+      "chcs": true,
+      "ddinter": true
+    },
+    {
+      "pair": "warfarin + ibuprofen",
+      "known": true,
+      "chcs": true,
+      "ddinter": true
+    },
+    {
+      "pair": "warfarin + naproxen",
+      "known": true,
+      "chcs": true,
+      "ddinter": true
+    },
+    {
+      "pair": "sildenafil + nitroglycerin",
+      "known": true,
+      "chcs": true,
+      "ddinter": false
+    },
+    {
+      "pair": "sildenafil + isosorbide mononitrate",
+      "known": true,
+      "chcs": true,
+      "ddinter": false
+    },
+    {
+      "pair": "amlodipine + simvastatin",
+      "known": true,
+      "chcs": true,
+      "ddinter": true
+    },
+    {
+      "pair": "azithromycin + amiodarone",
+      "known": true,
+      "chcs": true,
+      "ddinter": false
+    },
+    {
+      "pair": "omeprazole + clopidogrel",
+      "known": true,
+      "chcs": true,
+      "ddinter": true
+    },
+    {
+      "pair": "ciprofloxacin + ibuprofen",
+      "known": true,
+      "chcs": true,
+      "ddinter": true
+    },
+    {
+      "pair": "clarithromycin + simvastatin",
+      "known": true,
+      "chcs": false,
+      "ddinter": true
+    },
+    {
+      "pair": "warfarin + fluconazole",
+      "known": true,
+      "chcs": false,
+      "ddinter": true
+    },
+    {
+      "pair": "digoxin + amiodarone",
+      "known": true,
+      "chcs": false,
+      "ddinter": false
+    },
+    {
+      "pair": "tramadol + fluoxetine",
+      "known": true,
+      "chcs": false,
+      "ddinter": false
+    },
+    {
+      "pair": "lithium carbonate + ibuprofen",
+      "known": true,
+      "chcs": false,
+      "ddinter": true
+    },
+    {
+      "pair": "methotrexate + ibuprofen",
+      "known": true,
+      "chcs": false,
+      "ddinter": true
+    },
+    {
+      "pair": "ciprofloxacin + theophylline",
+      "known": true,
+      "chcs": false,
+      "ddinter": true
+    },
+    {
+      "pair": "warfarin + metronidazole",
+      "known": true,
+      "chcs": false,
+      "ddinter": true
+    },
+    {
+      "pair": "simvastatin + erythromycin",
+      "known": true,
+      "chcs": false,
+      "ddinter": true
+    },
+    {
+      "pair": "allopurinol + azathioprine",
+      "known": true,
+      "chcs": false,
+      "ddinter": true
+    },
+    {
+      "pair": "diltiazem + simvastatin",
+      "known": true,
+      "chcs": false,
+      "ddinter": true
+    },
+    {
+      "pair": "amiodarone + warfarin",
+      "known": true,
+      "chcs": false,
+      "ddinter": true
+    },
+    {
+      "pair": "aspirin + ibuprofen",
+      "known": true,
+      "chcs": false,
+      "ddinter": true
+    },
+    {
+      "pair": "fluoxetine + phenelzine",
+      "known": true,
+      "chcs": false,
+      "ddinter": false
+    },
+    {
+      "pair": "linezolid + sertraline",
+      "known": true,
+      "chcs": false,
+      "ddinter": false
+    },
+    {
+      "pair": "metformin + ciprofloxacin",
+      "known": true,
+      "chcs": false,
+      "ddinter": true
+    },
+    {
+      "pair": "amoxicillin + cetirizine",
+      "known": false,
+      "chcs": false,
+      "ddinter": false
+    },
+    {
+      "pair": "paracetamol + loratadine",
+      "known": false,
+      "chcs": false,
+      "ddinter": false
+    },
+    {
+      "pair": "metformin + atorvastatin",
+      "known": false,
+      "chcs": false,
+      "ddinter": false
+    },
+    {
+      "pair": "levothyroxine + cetirizine",
+      "known": false,
+      "chcs": false,
+      "ddinter": false
+    },
+    {
+      "pair": "salbutamol + montelukast",
+      "known": false,
+      "chcs": false,
+      "ddinter": false
+    },
+    {
+      "pair": "amlodipine + metformin",
+      "known": false,
+      "chcs": false,
+      "ddinter": false
+    },
+    {
+      "pair": "omeprazole + amoxicillin",
+      "known": false,
+      "chcs": false,
+      "ddinter": false
+    },
+    {
+      "pair": "cetirizine + montelukast",
+      "known": false,
+      "chcs": false,
+      "ddinter": false
+    },
+    {
+      "pair": "paracetamol + amoxicillin",
+      "known": false,
+      "chcs": false,
+      "ddinter": false
+    },
+    {
+      "pair": "fexofenadine + montelukast",
+      "known": false,
+      "chcs": false,
+      "ddinter": false
+    },
+    {
+      "pair": "losartan + metformin",
+      "known": false,
+      "chcs": false,
+      "ddinter": false
+    },
+    {
+      "pair": "rosuvastatin + metformin",
+      "known": false,
+      "chcs": false,
+      "ddinter": false
+    },
+    {
+      "pair": "doxycycline + cetirizine",
+      "known": false,
+      "chcs": false,
+      "ddinter": false
+    },
+    {
+      "pair": "azithromycin + cetirizine",
+      "known": false,
+      "chcs": false,
+      "ddinter": false
+    },
+    {
+      "pair": "bisoprolol + atorvastatin",
+      "known": false,
+      "chcs": false,
+      "ddinter": false
+    }
+  ]
+}

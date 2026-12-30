@@ -21,6 +21,12 @@ Built in May–June 2026 as a research prototype; a poster version was prepared 
 
 ![CHCS v2 clinical safety benchmark](assets/benchmark-clinical-safety.png)
 
+- **Side-by-side with DDInter:** [`benchmarks/compare_ddinter.py`](benchmarks/compare_ddinter.py) checks the same 40 labelled drug pairs (25 with a known interaction) with the CHCS v2 interaction check and a lookup in the open [DDInter](https://ddinter.scbdd.com/) database. DDInter was right for 82.5% of pairs and CHCS for 60.0%, so DDInter was 37.5% more accurate. CHCS found 9 of the 25 known interactions and DDInter 18; neither raised a false alarm. CHCS uses a short curated list of 12 interactions, and it also checks drug-allergy conflicts, which this lookup does not.
+
+![CHCS v2 vs DDInter interaction check](assets/compare-ddinter.png)
+
+![Terminal output of the CHCS vs DDInter comparison](assets/compare-ddinter-terminal.png)
+
 ## v2 Platform (`v2/`)
 
 A modular v2 rewrite lives in [`v2/`](v2/) alongside the original Flask prototype at the repository root.

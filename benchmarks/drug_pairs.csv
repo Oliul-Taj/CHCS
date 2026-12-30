@@ -1,0 +1,41 @@
+drug_a,drug_b,known_interaction,note
+warfarin,aspirin,yes,major bleeding risk
+warfarin,ibuprofen,yes,bleeding risk
+warfarin,naproxen,yes,bleeding risk
+sildenafil,nitroglycerin,yes,severe hypotension
+sildenafil,isosorbide mononitrate,yes,severe hypotension
+amlodipine,simvastatin,yes,raised simvastatin level
+azithromycin,amiodarone,yes,QT prolongation
+omeprazole,clopidogrel,yes,reduced clopidogrel activation
+ciprofloxacin,ibuprofen,yes,seizure risk
+clarithromycin,simvastatin,yes,rhabdomyolysis risk
+warfarin,fluconazole,yes,raised INR
+digoxin,amiodarone,yes,digoxin toxicity
+tramadol,fluoxetine,yes,serotonin syndrome
+lithium carbonate,ibuprofen,yes,lithium toxicity
+methotrexate,ibuprofen,yes,methotrexate toxicity
+ciprofloxacin,theophylline,yes,theophylline toxicity
+warfarin,metronidazole,yes,raised INR
+simvastatin,erythromycin,yes,rhabdomyolysis risk
+allopurinol,azathioprine,yes,bone marrow suppression
+diltiazem,simvastatin,yes,rhabdomyolysis risk
+amiodarone,warfarin,yes,raised INR
+aspirin,ibuprofen,yes,bleeding risk and less aspirin effect
+fluoxetine,phenelzine,yes,serotonin syndrome
+linezolid,sertraline,yes,serotonin syndrome
+metformin,ciprofloxacin,yes,blood sugar swings
+amoxicillin,cetirizine,no,
+paracetamol,loratadine,no,
+metformin,atorvastatin,no,
+levothyroxine,cetirizine,no,
+salbutamol,montelukast,no,
+amlodipine,metformin,no,
+omeprazole,amoxicillin,no,
+cetirizine,montelukast,no,
+paracetamol,amoxicillin,no,
+fexofenadine,montelukast,no,
+losartan,metformin,no,
+rosuvastatin,metformin,no,
+doxycycline,cetirizine,no,
+azithromycin,cetirizine,no,
+bisoprolol,atorvastatin,no,

@@ -1,0 +1,23 @@
+40 drug pairs, 25 with a known interaction
+method              accuracy   recall  precision  missed  false alarms
+CHCS v2                60.0%    36.0%     100.0%      16             0
+DDInter lookup         82.5%    72.0%     100.0%       7             0
+  sildenafil + nitroglycerin                 known=True  CHCS=True  DDInter=False
+  sildenafil + isosorbide mononitrate        known=True  CHCS=True  DDInter=False
+  azithromycin + amiodarone                  known=True  CHCS=True  DDInter=False
+  clarithromycin + simvastatin               known=True  CHCS=False DDInter=True
+  warfarin + fluconazole                     known=True  CHCS=False DDInter=True
+  digoxin + amiodarone                       known=True  CHCS=False DDInter=False
+  tramadol + fluoxetine                      known=True  CHCS=False DDInter=False
+  lithium carbonate + ibuprofen              known=True  CHCS=False DDInter=True
+  methotrexate + ibuprofen                   known=True  CHCS=False DDInter=True
+  ciprofloxacin + theophylline               known=True  CHCS=False DDInter=True
+  warfarin + metronidazole                   known=True  CHCS=False DDInter=True
+  simvastatin + erythromycin                 known=True  CHCS=False DDInter=True
+  allopurinol + azathioprine                 known=True  CHCS=False DDInter=True
+  diltiazem + simvastatin                    known=True  CHCS=False DDInter=True
+  amiodarone + warfarin                      known=True  CHCS=False DDInter=True
+  aspirin + ibuprofen                        known=True  CHCS=False DDInter=True
+  fluoxetine + phenelzine                    known=True  CHCS=False DDInter=False
+  linezolid + sertraline                     known=True  CHCS=False DDInter=False
+  metformin + ciprofloxacin                  known=True  CHCS=False DDInter=True
