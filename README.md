@@ -12,6 +12,15 @@ CHCS (shown in the app as **NCHDS: National Centralized Healthcare Database Syst
 
 Built in May–June 2026 as a research prototype; a poster version was prepared for the June 2026 submission.
 
+## Status and comparison
+
+- **Status:** Local prototype (`v1` Flask and `v2` FastAPI/React); not deployed to a public URL.
+- **Collaboration:** Collaboration is invited — open an issue or pull request, or reach out via my [GitHub profile](https://github.com/Oliul-Taj).
+- **Comparison:** Unlike facility-scoped EMRs such as [OpenMRS](https://openmrs.org/) and [OpenEMR](https://www.open-emr.org/) or aggregate reporting tools like [DHIS2](https://dhis2.org/), CHCS combines NID-linked patient records, consent-gated OTP access, HMAC-signed pharmacy QR dispensing, AES-256-GCM PII encryption, and district-level epidemic mapping in one codebase.
+- **Measured benchmark:** Running `v2/backend/app/services/clinical_safety.py` (`check_prescription_safety`, 5-drug prescription with 2 allergies, 3 conflicts flagged per Rx) via [`benchmarks/bench_clinical_safety.py`](benchmarks/bench_clinical_safety.py) processes 5,000 prescriptions in 90.54 ms (55.2k Rx/s, 18.1 µs/Rx) with zero external API calls.
+
+![CHCS v2 clinical safety benchmark](assets/benchmark-clinical-safety.png)
+
 ## v2 Platform (`v2/`)
 
 A modular v2 rewrite lives in [`v2/`](v2/) alongside the original Flask prototype at the repository root.
