@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from logging.config import fileConfig
 
-from sqlalchemy import engine_from_config, pool
+from sqlalchemy import engine_from_config, pool, text
 
 import app.models.entities  # noqa: F401
 from alembic import context
@@ -39,6 +39,16 @@ EXTERNAL_TABLES = {
 LEGACY_CLINICAL_TABLES = {"consent_tokens", "audit_events"}
 # PostGIS geometry columns added at runtime by init_postgis_boundaries.
 RUNTIME_COLUMNS = {("epidemic_outbreaks", "geom"), ("ambulances", "geom")}
+
+
+_postgis_extension_tables: set[str] = set()
+
+
+def include_name(name, type_, parent_names):
+    # The PostGIS Docker image exposes tiger and topology tables through the search path.
+    if type_ == "table" and name in _postgis_extension_tables:
+        return False
+    return True
 
 
 def include_object(obj, name, type_, reflected, compare_to):
@@ -80,7 +90,27 @@ def run_migrations_online() -> None:
         poolclass=pool.NullPool,
     )
     with connectable.connect() as connection:
-        context.configure(connection=connection, **_configure_kwargs())
+        kwargs = _configure_kwargs()
+        if connection.dialect.name == "postgresql":
+            rows = connection.execute(text("""
+                SELECT DISTINCT c.relname
+                FROM pg_class c
+                JOIN pg_namespace n ON n.oid = c.relnamespace
+                WHERE n.nspname IN ('tiger', 'tiger_data', 'topology')
+                  AND c.relkind IN ('r', 'p', 'v', 'm', 'f')
+                  AND NOT EXISTS (
+                      SELECT 1 FROM pg_class own
+                      JOIN pg_namespace own_ns ON own_ns.oid = own.relnamespace
+                      WHERE own_ns.nspname = current_schema()
+                        AND own.relname = c.relname
+                        AND own.relkind IN ('r', 'p')
+                  )
+            """)).scalars()
+            _postgis_extension_tables.clear()
+            _postgis_extension_tables.update(name for name in rows if name not in target_metadata.tables)
+            connection.commit()
+            kwargs["include_name"] = include_name
+        context.configure(connection=connection, **kwargs)
         with context.begin_transaction():
             context.run_migrations()
 
